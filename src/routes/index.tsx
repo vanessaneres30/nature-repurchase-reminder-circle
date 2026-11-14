@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { generateWhatsappMessage } from "@/lib/ai-message.functions";
 import { actions, diffDays, reminderDate, today, useData, waLink, whatsappMessage, type Client, type Order } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
@@ -26,17 +27,17 @@ function App() {
   if (!ready) return <div className="min-h-screen bg-background" />;
   const byId = Object.fromEntries(clients.map((c) => [c.id, c]));
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background pb-24">
-      <header className="bg-hero px-5 pb-6 pt-8 text-primary-foreground">
+    <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background pb-24 md:max-w-3xl lg:max-w-5xl">
+      <header className="bg-hero px-5 pb-6 pt-[max(2rem,env(safe-area-inset-top))] md:px-8 text-primary-foreground">
         <p className="font-display text-3xl">Naturê</p>
         <p className="text-sm opacity-85">Olá, consultora 🌿</p>
       </header>
-      <main className="flex-1 px-4 py-4">
+      <main className="flex-1 px-4 py-4 md:px-8">
         {tab === "hoje" && <Today orders={orders} byId={byId} />}
         {tab === "clientes" && <Clients clients={clients} orders={orders} />}
         {tab === "pedidos" && <Orders clients={clients} orders={orders} byId={byId} />}
       </main>
-      <nav className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-3 border-t bg-card">
+      <nav className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-3 border-t bg-card pb-[env(safe-area-inset-bottom)] md:max-w-3xl lg:max-w-5xl">
         {([["hoje", "📞", "Hoje"], ["clientes", "👩", "Clientes"], ["pedidos", "🛍️", "Pedidos"]] as const).map(([k, i, l]) => (
           <button key={k} onClick={() => setTab(k)} className={`flex flex-col items-center py-3 text-sm font-semibold ${tab === k ? "text-primary" : "text-muted-foreground"}`}>
             <span className="text-xl">{i}</span>{l}
@@ -72,7 +73,7 @@ function Section({ title, items, byId, empty }: { title: string; items: { o: Ord
     <section>
       <h2 className="mb-2 font-display text-xl">{title}</h2>
       {items.length === 0 ? <p className="text-sm text-muted-foreground">{empty}</p> : (
-        <ul className="space-y-3">{items.map(({ o, d }) => <ContactCard key={o.id} o={o} c={byId[o.clientId]!} d={d} />)}</ul>
+        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{items.map(({ o, d }) => <ContactCard key={o.id} o={o} c={byId[o.clientId]!} d={d} />)}</ul>
       )}
     </section>
   );
@@ -81,6 +82,16 @@ function Section({ title, items, byId, empty }: { title: string; items: { o: Ord
 function ContactCard({ o, c, d }: { o: Order; c: Client; d: number }) {
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState(() => whatsappMessage(c, o));
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+  const ai = async () => {
+    setOpen(true); setLoading(true); setErr("");
+    try {
+      const r = await generateWhatsappMessage({ data: { name: c.name, product: o.product, days: diffDays(today(), o.date), notes: c.notes } });
+      setMsg(r.text);
+    } catch (e) { setErr(e instanceof Error ? e.message : "Não foi possível gerar a mensagem"); }
+    finally { setLoading(false); }
+  };
   const label = d < 0 ? `${-d} dia(s) atrasada` : d === 0 ? "Hoje" : `em ${d} dia(s)`;
   return (
     <li className="rounded-2xl border bg-card p-4 shadow-soft">
@@ -91,7 +102,9 @@ function ContactCard({ o, c, d }: { o: Order; c: Client; d: number }) {
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${d < 0 ? "bg-destructive text-destructive-foreground" : d === 0 ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{label}</span>
       </div>
-      {open && <textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} className="mt-3 w-full rounded-xl border bg-background p-3 text-sm" />}
+      {open && <button onClick={ai} disabled={loading} className="btn-outline mt-3 w-full">{loading ? "✨ Escrevendo..." : "✨ Gerar mensagem com IA"}</button>}
+      {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
+      {open && <textarea aria-label="Mensagem"  value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} className="mt-3 w-full rounded-xl border bg-background p-3 text-sm" />}
       <div className="mt-3 grid grid-cols-3 gap-2">
         <a href={`tel:${c.phone}`} className="btn-outline">📞 Ligar</a>
         {open ? <a href={waLink(c.phone, msg)} target="_blank" rel="noreferrer" className="btn-primary">Enviar</a>
@@ -119,7 +132,7 @@ function Clients({ clients, orders }: { clients: Client[]; orders: Order[] }) {
       )}
       <input className="field" placeholder="🔍 Buscar cliente" value={q} onChange={(e) => setQ(e.target.value)} />
       <p className="text-sm text-muted-foreground">{clients.length} clientes</p>
-      <ul className="space-y-2">{list.map((c) => (
+      <ul className="grid gap-2 md:grid-cols-2">{list.map((c) => (
         <li key={c.id} className="flex items-center justify-between rounded-2xl border bg-card p-4">
           <div><p className="font-bold">{c.name}</p><p className="text-sm text-muted-foreground">{c.phone} · {orders.filter((o) => o.clientId === c.id).length} pedidos</p></div>
           <button onClick={() => confirm(`Excluir ${c.name}?`) && actions.removeClient(c.id)} className="text-sm text-destructive">Excluir</button>
@@ -133,7 +146,7 @@ function Orders({ clients, orders, byId }: { clients: Client[]; orders: Order[];
   const [days, setDays] = useState(30); const [value, setValue] = useState("");
   const list = [...orders].filter((o) => byId[o.clientId]).sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
       <form className="space-y-2 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); if (!clientId || !product) return; actions.addOrder({ clientId, product, date, days, value: Number(value.replace(",", ".")) || 0 }); setProduct(""); setValue(""); }}>
         <h2 className="font-display text-xl">Novo pedido</h2>
         <select className="field" value={clientId} onChange={(e) => setClientId(e.target.value)}>
