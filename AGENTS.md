@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - AI calls live in src/lib/*.functions.ts (createServerFn); src/server/ is import-protected from client code.
+- Consultant data (clients, orders, profiles) lives in Lovable Cloud tables scoped per user by RLS on user_id; src/lib/store.ts is the only data access layer — keeps each consultant's data private.
+- The signed-in app lives under src/routes/_authenticated/ (panel at /painel); /auth is the public sign-in page — the gate is client-only because the session is in browser storage.

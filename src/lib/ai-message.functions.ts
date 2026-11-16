@@ -1,8 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 type Input = { name: string; product: string; days: number; notes?: string | undefined; history?: string[] | undefined };
 
 export const generateWhatsappMessage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: Input) => {
     if (!d || typeof d.name !== "string" || typeof d.product !== "string") throw new Error("Dados inválidos");
     return {
