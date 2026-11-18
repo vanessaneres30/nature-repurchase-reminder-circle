@@ -72,6 +72,7 @@ function AuthPage() {
       <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setErr(""); setMsg(""); }} className="mt-4 text-sm font-semibold text-primary">
         {mode === "in" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
       </button>
+      <footer className="mt-auto pt-10 text-center text-[11px] text-muted-foreground">© 2026 Vanessa Neres de Souza · Naturê</footer>
     </div>
   );
 }

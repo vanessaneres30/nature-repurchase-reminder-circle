@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { title: "Naturê" },
       { name: "description", content: "Clientes e lembretes de recompra Naturê" },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Vanessa Neres de Souza" },
       { property: "og:title", content: "Naturê" },
       { property: "og:description", content: "Clientes e lembretes de recompra Naturê" },
       { property: "og:type", content: "website" },

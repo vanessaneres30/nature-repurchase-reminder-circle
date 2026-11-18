@@ -43,6 +43,7 @@ function App() {
         {tab === "pedidos" && <Orders clients={clients} orders={orders} byId={byId} />}
         {tab === "perfil" && <ProfileTab profile={profile} />}
       </main>
+      <footer className="px-4 pb-2 pt-4 text-center text-[11px] text-muted-foreground md:px-8">© 2026 Vanessa Neres de Souza · Naturê</footer>
       <nav className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:max-w-3xl lg:max-w-5xl">
         {([["hoje", "📞", "Hoje"], ["clientes", "👩", "Clientes"], ["pedidos", "🛍️", "Pedidos"], ["perfil", "🌿", "Perfil"]] as const).map(([k, i, l]) => (
           <button key={k} onClick={() => setTab(k)} className={`flex flex-col items-center py-3 text-sm font-semibold ${tab === k ? "text-primary" : "text-muted-foreground"}`}>
