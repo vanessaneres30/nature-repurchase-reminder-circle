@@ -8,8 +8,8 @@ O LICENSE, a meta de autora e os avisos de copyright são preservados. O GitHub 
 
 ## Publicar
 
-1. Conecte este projeto ao GitHub pelo menu GitHub da Lovable e autorize sua conta, se ainda não estiver conectado.
-2. Entre em https://vercel.com/new, conecte sua conta do GitHub e importe o repositório do Naturê.
+1. O repositório informado é https://github.com/vanessaneres30/nature-desafio-4. Antes de importar, confira que ele contém `vercel.json` e a configuração atual de `vite.config.ts` deste projeto. Receber o link não conecta a sincronização: a conexão é feita no menu Git da Lovable e cria um repositório novo, não vincula um já existente. Se este repositório foi preenchido manualmente, atualize-o com o código preparado aqui.
+2. Entre em https://vercel.com/new, conecte sua conta do GitHub e importe `vanessaneres30/nature-desafio-4`.
 3. Use **Framework Preset: Other** e **Node.js: 22.x**. Os comandos estão em `vercel.json`.
 4. **Não configure Output Directory.** O adaptador gera o formato completo da Vercel, incluindo as funções. Não use uma regra que mande todas as páginas para `index.html`.
 5. Cadastre as variáveis abaixo em **Settings → Environment Variables**, para Production e Preview. Os valores públicos de conexão estão no `.env` do projeto; copie-os diretamente, sem alterar o endereço ou a chave.

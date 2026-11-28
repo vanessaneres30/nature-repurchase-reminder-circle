@@ -2,5 +2,6 @@
 
 - [x] Preparar configuração Vercel preservando o funcionamento na Lovable.
 - [x] Documentar variáveis, login, IA e verificações da publicação.
-- [ ] Importar repositório e publicar na Vercel — aguarda link do GitHub e autorização da conta Vercel.
+- [x] Receber repositório de destino: https://github.com/vanessaneres30/nature-desafio-4.git.
+- [ ] Importar repositório e publicar na Vercel — aguarda autorização da conta Vercel e confirmação de que o GitHub contém a configuração atual.
 - [ ] Autorizar domínio de login e verificar fluxos na Vercel — aguarda endereço publicado e configuração dos segredos na Vercel.
