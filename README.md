@@ -27,3 +27,7 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Hospedar na Vercel
+
+O projeto inclui configuração para Vercel com Node.js 22, preservando o Lovable Cloud existente. Consulte [o guia de publicação](docs/VERCEL.md) para conectar o GitHub, configurar o login e as variáveis e verificar a IA. A publicação exige acesso à sua conta Vercel; não acontece ao salvar o código aqui.
