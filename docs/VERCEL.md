@@ -1,5 +1,7 @@
 # Hospedar o Naturê na Vercel
 
+Repositório: **https://github.com/vanessaneres30/nature-desafio-4** (clone: `https://github.com/vanessaneres30/nature-desafio-4.git`)
+
 ## Alcance
 
 As telas e as funções do aplicativo são preparadas para a Vercel com Node.js 22. O login, os clientes e os pedidos continuam no Lovable Cloud existente; esta etapa não migra nem apaga dados. Hospedar na Vercel não elimina essa dependência.
@@ -8,7 +10,7 @@ O LICENSE, a meta de autora e os avisos de copyright são preservados. O GitHub 
 
 ## Publicar
 
-1. O repositório informado é https://github.com/vanessaneres30/nature-desafio-4. Antes de importar, confira que ele contém `vercel.json` e a configuração atual de `vite.config.ts` deste projeto. Receber o link não conecta a sincronização: a conexão é feita no menu Git da Lovable e cria um repositório novo, não vincula um já existente. Se este repositório foi preenchido manualmente, atualize-o com o código preparado aqui.
+1. O repositório de destino é **https://github.com/vanessaneres30/nature-desafio-4** (clone: `git clone https://github.com/vanessaneres30/nature-desafio-4.git`). Antes de importar, confira que ele contém `vercel.json` e a configuração atual de `vite.config.ts` deste projeto. Receber o link não conecta a sincronização: a conexão é feita no menu Git da Lovable e cria um repositório novo, não vincula um já existente. Se este repositório foi preenchido manualmente, atualize-o com o código preparado aqui.
 2. Entre em https://vercel.com/new, conecte sua conta do GitHub e importe `vanessaneres30/nature-desafio-4`.
 3. Use **Framework Preset: Other** e **Node.js: 22.x**. Os comandos estão em `vercel.json`.
 4. **Não configure Output Directory.** O adaptador gera o formato completo da Vercel, incluindo as funções. Não use uma regra que mande todas as páginas para `index.html`.

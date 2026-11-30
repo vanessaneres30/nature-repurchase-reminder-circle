@@ -4,6 +4,8 @@ Aplicativo web para consultoras autônomas de cosméticos naturais organizarem *
 
 Autora: **Vanessa Neres de Souza** · 2026
 
+Repositório: **https://github.com/vanessaneres30/nature-desafio-4**
+
 ---
 
 ## O problema
@@ -60,8 +62,8 @@ data de recompra = data do pedido + duração do produto (em dias)
 Pré-requisito: Node.js 22.
 
 ```sh
-git clone <url-do-seu-repositorio>
-cd nature
+git clone https://github.com/vanessaneres30/nature-desafio-4.git
+cd nature-desafio-4
 bun install        # ou: npm install
 bun run dev        # ou: npm run dev
 ```
@@ -122,7 +124,7 @@ LOVABLE_API_KEY="<chave-de-ia-do-servidor>"
 
 ## Publicar
 
-O projeto já vem configurado para a Vercel (Node.js 22), mantendo o backend atual. O passo a passo completo — importação do repositório, variáveis, autorização do endereço para login e conferências antes de usar com consultoras — está em **[docs/VERCEL.md](docs/VERCEL.md)**.
+O projeto já vem configurado para a Vercel (Node.js 22), mantendo o backend atual. O passo a passo completo — importação do repositório https://github.com/vanessaneres30/nature-desafio-4, variáveis, autorização do endereço para login e conferências antes de usar com consultoras — está em **[docs/VERCEL.md](docs/VERCEL.md)**.
 
 ## Privacidade
 
