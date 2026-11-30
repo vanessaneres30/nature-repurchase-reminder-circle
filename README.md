@@ -118,6 +118,7 @@ LOVABLE_API_KEY="<chave-de-ia-do-servidor>"
 │   └── manifest.webmanifest        # instalação como aplicativo
 ├── drizzle/migrations/             # tabelas e regras de privacidade do banco
 ├── docs/VERCEL.md                  # guia de publicação na Vercel
+├── docs/GUIA-DA-CONSULTORA.md      # como usar o app no dia a dia
 ├── vercel.json
 └── LICENSE
 ```
