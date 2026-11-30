@@ -28,30 +28,33 @@ const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR",
 function App() {
   const { clients, orders, profile, ready, error } = useData();
   const [tab, setTab] = useState<Tab>("hoje");
-  if (!ready) return <div className="min-h-screen bg-background" />;
+  if (!ready) return <div className="min-h-dvh bg-background" role="status" aria-live="polite"><span className="sr-only">Carregando…</span></div>;
   const byId = Object.fromEntries(clients.map((c) => [c.id, c]));
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background pb-24 md:max-w-3xl lg:max-w-5xl">
+    <>
+    <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-xl focus:bg-card focus:p-3">Pular para o conteúdo</a>
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background pb-24 md:max-w-3xl lg:max-w-5xl">
       <header className="bg-hero px-5 pb-6 pt-[max(2rem,env(safe-area-inset-top))] md:px-8 text-primary-foreground">
-        <p className="font-display text-3xl">Naturê</p>
-        <p className="text-sm opacity-85">Olá, {profile.name ? profile.name.split(" ")[0] : "consultora"} 🌿</p>
+        <h1 className="font-display text-3xl">Naturê</h1>
+        <p className="text-sm">Olá, {profile.name ? profile.name.split(" ")[0] : "consultora"} <span aria-hidden="true">🌿</span></p>
       </header>
-      <main className="flex-1 px-4 py-4 md:px-8">
-        {error && <p className="mb-3 rounded-xl bg-destructive p-3 text-sm text-destructive-foreground">{error}</p>}
+      <main id="conteudo" tabIndex={-1} className="flex-1 px-4 py-4 md:px-8">
+        {error && <p role="alert" className="mb-3 rounded-xl bg-destructive p-3 text-sm text-destructive-foreground">{error}</p>}
         {tab === "hoje" && <Today orders={orders} byId={byId} consultora={profile.name} />}
         {tab === "clientes" && <Clients clients={clients} orders={orders} />}
         {tab === "pedidos" && <Orders clients={clients} orders={orders} byId={byId} />}
         {tab === "perfil" && <ProfileTab profile={profile} />}
       </main>
-      <footer className="px-4 pb-2 pt-4 text-center text-[11px] text-muted-foreground md:px-8">© 2026 Vanessa Neres de Souza · Naturê</footer>
-      <nav className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:max-w-3xl lg:max-w-5xl">
+      <footer className="px-4 pb-2 pt-4 text-center text-xs text-muted-foreground md:px-8">© 2026 Vanessa Neres de Souza · Naturê</footer>
+      <nav aria-label="Seções do painel" className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:max-w-3xl lg:max-w-5xl">
         {([["hoje", "📞", "Hoje"], ["clientes", "👩", "Clientes"], ["pedidos", "🛍️", "Pedidos"], ["perfil", "🌿", "Perfil"]] as const).map(([k, i, l]) => (
-          <button key={k} onClick={() => setTab(k)} className={`flex flex-col items-center py-3 text-sm font-semibold ${tab === k ? "text-primary" : "text-muted-foreground"}`}>
-            <span className="text-xl">{i}</span>{l}
+          <button key={k} type="button" aria-current={tab === k ? "page" : undefined} onClick={() => setTab(k)} className={`flex flex-col items-center py-3 text-sm font-semibold ${tab === k ? "text-primary" : "text-muted-foreground"}`}>
+            <span aria-hidden="true" className="text-xl">{i}</span>{l}
           </button>
         ))}
       </nav>
     </div>
+    </>
   );
 }
 
@@ -64,8 +67,8 @@ function Today({ orders, byId, consultora }: { orders: Order[]; byId: Record<str
   const week = pend.filter((x) => x.d > 0);
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl bg-accent p-5 text-accent-foreground shadow-soft">
-        <p className="text-sm font-semibold uppercase tracking-wide">Ligar hoje</p>
+      <div aria-live="polite" className="rounded-2xl bg-accent p-5 text-accent-foreground shadow-soft">
+        <h2 className="text-sm font-semibold uppercase tracking-wide">Ligar hoje</h2>
         <p className="font-display text-6xl leading-none">{now.length}</p>
         <p className="text-sm">{now.length === 1 ? "cliente precisa" : "clientes precisam"} repor · {week.length} na semana</p>
       </div>
@@ -104,19 +107,19 @@ function ContactCard({ o, c, d, consultora }: { o: Order; c: Client; d: number; 
     <li className="rounded-2xl border bg-card p-4 shadow-soft">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-lg font-bold">{c.name}</p>
+          <h3 className="text-lg font-bold">{c.name}</h3>
           <p className="text-sm text-muted-foreground">{o.product}</p>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${d < 0 ? "bg-destructive text-destructive-foreground" : d === 0 ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{label}</span>
       </div>
-      {open && <button onClick={ai} disabled={loading} className="btn-outline mt-3 w-full">{loading ? "✨ Escrevendo..." : "✨ Gerar mensagem com IA"}</button>}
-      {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
-      {open && <textarea aria-label="Mensagem"  value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} className="mt-3 w-full rounded-xl border bg-background p-3 text-sm" />}
+      {open && <button type="button" onClick={ai} disabled={loading} aria-busy={loading} className="btn-outline mt-3 w-full">{loading ? "✨ Escrevendo..." : "✨ Gerar mensagem com IA"}</button>}
+      {err && <p role="alert" className="mt-2 text-sm text-destructive">{err}</p>}
+      {open && <textarea aria-label={`Mensagem para ${c.name}`} value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} className="mt-3 w-full rounded-xl border bg-background p-3 text-sm" />}
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <a href={`tel:${c.phone}`} className="btn-outline">📞 Ligar</a>
-        {open ? <a href={waLink(c.phone, msg)} target="_blank" rel="noreferrer" className="btn-primary">Enviar</a>
-          : <button onClick={() => setOpen(true)} className="btn-primary">💬 Zap</button>}
-        <button onClick={() => actions.toggleContacted(o.id).catch(fail)} className="btn-outline">✓ Feito</button>
+        <a href={`tel:${c.phone}`} className="btn-outline" aria-label={`Ligar para ${c.name}`}><span aria-hidden="true">📞</span>&nbsp;Ligar</a>
+        {open ? <a href={waLink(c.phone, msg)} target="_blank" rel="noreferrer" className="btn-primary" aria-label={`Enviar mensagem no WhatsApp para ${c.name} (abre em nova janela)`}>Enviar</a>
+          : <button type="button" onClick={() => setOpen(true)} className="btn-primary" aria-label={`Escrever mensagem de WhatsApp para ${c.name}`}><span aria-hidden="true">💬</span>&nbsp;Zap</button>}
+        <button type="button" onClick={() => actions.toggleContacted(o.id).catch(fail)} className="btn-outline" aria-label={`Marcar ${c.name} como contatada`}><span aria-hidden="true">✓</span>&nbsp;Feito</button>
       </div>
     </li>
   );
@@ -128,21 +131,21 @@ function Clients({ clients, orders }: { clients: Client[]; orders: Order[] }) {
   const list = clients.filter((c) => c.name.toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div className="space-y-4">
-      <button onClick={() => setShow(!show)} className="btn-primary w-full">{show ? "Fechar" : "+ Nova cliente"}</button>
+      <button type="button" aria-expanded={show} onClick={() => setShow(!show)} className="btn-primary w-full">{show ? "Fechar" : "+ Nova cliente"}</button>
       {show && (
-        <form className="space-y-2 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); if (!name || !phone) return; actions.addClient({ name, phone, notes }).catch(fail); setName(""); setPhone(""); setNotes(""); setShow(false); }}>
-          <input className="field" placeholder="Nome" value={name} onChange={(e) => setName(e.target.value)} />
-          <input className="field" placeholder="WhatsApp com DDD" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
-          <input className="field" placeholder="Observações (opcional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <form aria-label="Nova cliente" className="space-y-2 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); if (!name || !phone) return; actions.addClient({ name, phone, notes }).catch(fail); setName(""); setPhone(""); setNotes(""); setShow(false); }}>
+          <label className="block text-sm font-semibold">Nome<input className="field" required autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} /></label>
+          <label className="block text-sm font-semibold">WhatsApp com DDD<input className="field" required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
+          <label className="block text-sm font-semibold">Observações (opcional)<input className="field" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
           <button className="btn-primary w-full">Salvar</button>
         </form>
       )}
-      <input className="field" placeholder="🔍 Buscar cliente" value={q} onChange={(e) => setQ(e.target.value)} />
-      <p className="text-sm text-muted-foreground">{clients.length} clientes</p>
+      <input className="field" type="search" aria-label="Buscar cliente" placeholder="Buscar cliente" value={q} onChange={(e) => setQ(e.target.value)} />
+      <p className="text-sm text-muted-foreground" aria-live="polite">{list.length} de {clients.length} clientes</p>
       <ul className="grid gap-2 md:grid-cols-2">{list.map((c) => (
         <li key={c.id} className="flex items-center justify-between rounded-2xl border bg-card p-4">
-          <div><p className="font-bold">{c.name}</p><p className="text-sm text-muted-foreground">{c.phone} · {orders.filter((o) => o.clientId === c.id).length} pedidos</p></div>
-          <button onClick={() => confirm(`Excluir ${c.name}?`) && actions.removeClient(c.id).catch(fail)} className="text-sm text-destructive">Excluir</button>
+          <div className="min-w-0"><p className="font-bold">{c.name}</p><p className="text-sm text-muted-foreground">{c.phone} · {orders.filter((o) => o.clientId === c.id).length} pedidos</p></div>
+          <button onClick={() => confirm(`Excluir ${c.name}?`) && actions.removeClient(c.id).catch(fail)} type="button" aria-label={`Excluir ${c.name}`} className="min-h-11 shrink-0 px-2 text-sm font-semibold text-destructive">Excluir</button>
         </li>))}</ul>
     </div>
   );
@@ -156,26 +159,26 @@ function Orders({ clients, orders, byId }: { clients: Client[]; orders: Order[];
     <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
       <form className="space-y-2 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); if (!clientId || !product) return; actions.addOrder({ clientId, product, date, days, value: Number(value.replace(",", ".")) || 0 }).catch(fail); setProduct(""); setValue(""); }}>
         <h2 className="font-display text-xl">Novo pedido</h2>
-        <select className="field" value={clientId} onChange={(e) => setClientId(e.target.value)}>
+        <label className="block text-sm font-semibold">Cliente<select className="field" required value={clientId} onChange={(e) => setClientId(e.target.value)}>
           <option value="">Escolha a cliente</option>
           {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-        <input className="field" placeholder="Produto" value={product} onChange={(e) => setProduct(e.target.value)} />
+        </select></label>
+        <label className="block text-sm font-semibold">Produto<input className="field" required value={product} onChange={(e) => setProduct(e.target.value)} /></label>
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-xs text-muted-foreground">Data<input type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} /></label>
-          <label className="text-xs text-muted-foreground">Valor (R$)<input className="field" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} /></label>
+          <label className="text-sm font-semibold">Data<input type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} /></label>
+          <label className="text-sm font-semibold">Valor (R$)<input className="field" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} /></label>
         </div>
-        <label className="text-xs text-muted-foreground">Dura quantos dias?</label>
-        <div className="flex gap-2">{[15, 30, 45, 60, 90].map((n) => (
-          <button type="button" key={n} onClick={() => setDays(n)} className={`flex-1 rounded-xl border py-2 text-sm font-bold ${days === n ? "bg-primary text-primary-foreground" : "bg-background"}`}>{n}</button>))}</div>
-        <p className="text-sm">Lembrete em <b>{fmt(addDaysSafe(date, days))}</b></p>
+        <p id="dur-label" className="text-sm font-semibold">Dura quantos dias?</p>
+        <div role="group" aria-labelledby="dur-label" className="flex gap-2">{[15, 30, 45, 60, 90].map((n) => (
+          <button type="button" key={n} aria-pressed={days === n} onClick={() => setDays(n)} className={`min-h-11 flex-1 rounded-xl border py-2 text-sm font-bold ${days === n ? "bg-primary text-primary-foreground" : "bg-background"}`}>{n}</button>))}</div>
+        <p className="text-sm" aria-live="polite">Lembrete em <b>{fmt(addDaysSafe(date, days))}</b></p>
         <button className="btn-primary w-full">Registrar pedido</button>
       </form>
-      <ul className="space-y-2">{list.map((o) => (
+      <ul className="space-y-2" aria-label="Pedidos registrados">{list.map((o) => (
         <li key={o.id} className="rounded-2xl border bg-card p-4">
           <div className="flex justify-between"><p className="font-bold">{byId[o.clientId]!.name}</p><p className="font-semibold">{brl(o.value)}</p></div>
           <p className="text-sm text-muted-foreground">{o.product} · {fmt(o.date)} → repor {fmt(reminderDate(o))}{o.contacted ? " · ✓ contatada" : ""}</p>
-          <button onClick={() => actions.removeOrder(o.id).catch(fail)} className="mt-1 text-xs text-destructive">Excluir</button>
+          <button type="button" onClick={() => actions.removeOrder(o.id).catch(fail)} aria-label={`Excluir pedido ${o.product} de ${byId[o.clientId]!.name}`} className="mt-1 min-h-11 text-sm font-semibold text-destructive">Excluir</button>
         </li>))}</ul>
     </div>
   );
@@ -190,11 +193,11 @@ function ProfileTab({ profile }: { profile: Profile }) {
     <div className="space-y-4">
       <form className="space-y-2 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); actions.saveProfile({ name, phone }).then(() => toast.success("Perfil salvo")).catch(fail); }}>
         <h2 className="font-display text-xl">Meu perfil</h2>
-        <input className="field" placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} />
-        <input className="field" placeholder="Seu WhatsApp com DDD" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <label className="block text-sm font-semibold">Seu nome<input className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
+        <label className="block text-sm font-semibold">Seu WhatsApp com DDD<input className="field" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
         <button className="btn-primary w-full">Salvar perfil</button>
       </form>
-      <button onClick={out} className="btn-outline w-full">Sair da conta</button>
+      <button type="button" onClick={out} className="btn-outline w-full">Sair da conta</button>
     </div>
   );
 }

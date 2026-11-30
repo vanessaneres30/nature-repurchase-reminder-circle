@@ -22,11 +22,11 @@ function Home() {
     supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: "/painel", replace: true }); });
   }, [navigate]);
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-hero px-6 text-center text-primary-foreground">
-      <p className="font-display text-5xl">Naturê</p>
-      <p className="mt-3 max-w-xs opacity-90">Suas clientes, seus pedidos e quem ligar hoje — tudo no seu painel de consultora. 🌿</p>
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-hero px-6 text-center text-primary-foreground">
+      <h1 className="font-display text-5xl">Naturê</h1>
+      <p className="mt-3 max-w-xs ">Suas clientes, seus pedidos e quem ligar hoje — tudo no seu painel de consultora. <span aria-hidden="true">🌿</span></p>
       <Link to="/auth" className="btn-outline mt-8 w-full max-w-xs">Entrar ou criar conta</Link>
-      <footer className="mt-auto pt-10 text-[11px] opacity-70">© 2026 Vanessa Neres de Souza · Naturê</footer>
-    </div>
+      <footer className="mt-auto pt-10 text-xs">© 2026 Vanessa Neres de Souza · Naturê</footer>
+    </main>
   );
 }

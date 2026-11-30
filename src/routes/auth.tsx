@@ -54,25 +54,25 @@ function AuthPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5 py-10">
-      <p className="text-center font-display text-4xl text-primary">Naturê</p>
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5 py-10">
+      <h1 className="text-center font-display text-4xl text-primary">Naturê</h1>
       <p className="mb-6 text-center text-sm text-muted-foreground">{mode === "in" ? "Entre no seu painel de consultora" : "Crie sua conta de consultora"}</p>
       <button type="button" onClick={google} className="flex w-full items-center justify-center gap-[10px] rounded-xl border border-[#747775] bg-[#FFFFFF] px-3 py-3 text-sm font-medium text-[#1F1F1F]">
         <G />{mode === "in" ? "Entrar com Google" : "Continuar com Google"}
       </button>
       <p className="my-4 text-center text-xs text-muted-foreground">ou com e-mail</p>
       <form onSubmit={submit} className="space-y-2">
-        {mode === "up" && <input className="field" placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} required />}
-        <input className="field" type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input className="field" type="password" placeholder="Senha (mín. 6)" minLength={6} value={pass} onChange={(e) => setPass(e.target.value)} required />
-        {err && <p className="text-sm text-destructive">{err}</p>}
-        {msg && <p className="text-sm text-primary">{msg}</p>}
-        <button disabled={busy} className="btn-primary w-full">{busy ? "Aguarde..." : mode === "in" ? "Entrar" : "Criar conta"}</button>
+        {mode === "up" && <label className="block text-sm font-semibold">Seu nome<input className="field" autoComplete="name" placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} required /></label>}
+        <label className="block text-sm font-semibold">E-mail<input className="field" type="email" autoComplete="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
+        <label className="block text-sm font-semibold">Senha<input className="field" type="password" autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Senha (mín. 6)" minLength={6} value={pass} onChange={(e) => setPass(e.target.value)} required /></label>
+        {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+        {msg && <p role="status" className="text-sm text-primary">{msg}</p>}
+        <button disabled={busy} aria-busy={busy} className="btn-primary w-full">{busy ? "Aguarde..." : mode === "in" ? "Entrar" : "Criar conta"}</button>
       </form>
-      <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setErr(""); setMsg(""); }} className="mt-4 text-sm font-semibold text-primary">
+      <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setErr(""); setMsg(""); }} type="button" className="mt-4 min-h-11 text-sm font-semibold text-primary">
         {mode === "in" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
       </button>
-      <footer className="mt-auto pt-10 text-center text-[11px] text-muted-foreground">© 2026 Vanessa Neres de Souza · Naturê</footer>
-    </div>
+      <footer className="mt-auto pt-10 text-center text-xs text-muted-foreground">© 2026 Vanessa Neres de Souza · Naturê</footer>
+    </main>
   );
 }
