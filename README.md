@@ -1,10 +1,10 @@
 # Naturê — Lembretes de recompra para consultoras
 
-Aplicativo web para consultoras autônomas de cosméticos naturais organizarem **clientes, pedidos e lembretes de recompra** — e saberem, em segundos, **para quem ligar hoje**.
+Aplicativo web para consultoras autônomas de cosméticos naturais organizarem **clientes, pedidos e lembretes de recompra** — e saberem, em segundos, **para quem ligar hoje?**.
 
 Autora: **Vanessa Neres de Souza** · 2026
 
-Repositório: **https://github.com/vanessaneres30/nature-desafio-4**
+Repositório: **https://github.com/vanessaneres30/nature-repurchase-reminder-circle**
 
 ---
 
