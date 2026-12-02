@@ -6,3 +6,7 @@
 - [x] Endereço do aplicativo no ar: https://nature-gilt.vercel.app/.
 - [ ] Importar repositório e publicar na Vercel — aguarda autorização da conta Vercel e confirmação de que o GitHub contém a configuração atual.
 - [ ] Autorizar domínio de login e verificar fluxos na Vercel — aguarda endereço publicado e configuração dos segredos na Vercel.
+# Publicação na Lovable
+
+- [x] Publicar o app com a aba Guia, o botão de mensagem com IA e a área de Administração: https://nature-repurchase-reminder-circle.lovable.app.
+- [x] Conferir a área de Administração no endereço público, dentro da conta de administradora.
