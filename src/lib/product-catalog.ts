@@ -1,6 +1,6 @@
 export type CatalogProduct = { id: string; category: string; name: string; price: number | null };
 
-// Prices remain unavailable until the owner supplies them or approves demo prices.
+// Suggested retail prices, not an official supplier price list. Stored orders keep their original prices.
 const groups: { category: string; names: string[] }[] = [
   { category: "Perfumes", names: ["Perfume Floral 50 ml", "Perfume Amadeirado 50 ml", "Perfume Cítrico 50 ml", "Perfume Oriental 50 ml", "Perfume Frutal 50 ml"] },
   { category: "Batons", names: ["Batom Matte Vermelho", "Batom Cremoso Rosa", "Batom Nude", "Batom Vinho", "Batom Coral"] },
@@ -24,8 +24,35 @@ const groups: { category: string; names: string[] }[] = [
   { category: "Cuidados corporais", names: ["Esfoliante Corporal de Maracujá 200 g", "Sabonete Líquido de Erva-doce 200 ml", "Desodorante Natural de Lavanda 50 ml", "Gel de Banho de Verbena 200 ml", "Creme Corporal de Aveia 200 g"] },
 ];
 
+const suggestedPrices: readonly (readonly number[])[] = [
+  [89.9, 99.9, 84.9, 109.9, 89.9], // Perfumes
+  [24.9, 22.9, 24.9, 26.9, 22.9], // Batons
+  [9.9, 9.9, 10.9, 10.9, 9.9], // Esmaltes
+  [34.9, 39.9, 49.9, 19.9, 24.9], // Hidratantes
+  [14.9, 14.9, 15.9, 14.9, 16.9], // Balms
+  [49.9, 59.9, 69.9, 74.9, 19.9], // Protetores solares
+  [29.9, 32.9, 27.9, 34.9, 32.9], // Shampoos
+  [29.9, 32.9, 34.9, 34.9, 32.9], // Condicionadores
+  [29.9, 29.9, 32.9, 34.9, 34.9], // Cremes de pentear
+  [19.9, 22.9, 22.9, 22.9, 19.9], // Sombras
+  [34.9, 32.9, 32.9, 32.9, 34.9], // Pós faciais
+  [29.9, 29.9, 29.9, 32.9, 32.9], // Blushs
+  [49.9, 49.9, 49.9, 49.9, 49.9], // Bases
+  [34.9, 34.9, 39.9, 36.9, 34.9], // Máscaras de cílios
+  [14.9, 14.9, 16.9, 16.9, 16.9], // Lápis de olho
+  [34.9, 39.9, 34.9, 32.9, 39.9], // Óleos corporais
+  [39.9, 44.9, 39.9, 49.9, 42.9], // Máscaras capilares
+  [69.9, 74.9, 34.9, 29.9, 32.9], // Cuidados faciais
+  [24.9, 34.9, 29.9, 29.9, 29.9], // Maquiagem
+  [34.9, 24.9, 29.9, 27.9, 39.9], // Cuidados corporais
+];
+
 export const productCatalog: CatalogProduct[] = groups.flatMap((group, g) =>
-  group.names.map((name, i) => ({ id: `produto-${g * 5 + i + 1}`, category: group.category, name, price: null })),
+  group.names.map((name, i) => {
+    const price = suggestedPrices[g]?.[i];
+    if (price === undefined || price <= 0) throw new Error(`Preço não definido: ${name}`);
+    return { id: `produto-${g * 5 + i + 1}`, category: group.category, name, price };
+  }),
 );
 
 export const catalogCategories = groups.map((group) => group.category);

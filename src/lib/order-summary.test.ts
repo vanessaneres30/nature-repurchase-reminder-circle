@@ -15,6 +15,12 @@ describe("Catalog and customer order totals", () => {
     expect(new Set(productCatalog.map((product) => product.id)).size).toBe(100);
     expect(new Set(productCatalog.map((product) => product.name)).size).toBe(100);
   });
+  it("provides a positive preset price for all 100 products", () => {
+    expect(productCatalog.filter((product) => product.price !== null && product.price > 0)).toHaveLength(100);
+    expect(productCatalog.find((product) => product.id === "produto-1")?.price).toBe(89.9);
+    expect(productCatalog.find((product) => product.id === "produto-6")?.price).toBe(24.9);
+    expect(productCatalog.find((product) => product.id === "produto-100")?.price).toBe(39.9);
+  });
   it("sums only the selected customer's registered orders", () => {
     expect(ordersTotal(clientOrders(orders, "a"))).toBe(114.8);
   });

@@ -55,6 +55,7 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
           {clients.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
         </select></label>
         {pendingPrices && <p role="status" className="text-sm text-muted-foreground">Catálogo com 100 produtos. Valores aguardando definição; produtos sem preço não podem ser registrados.</p>}
+        {!pendingPrices && <p className="text-sm text-muted-foreground">Preços sugeridos em reais; não correspondem a uma tabela oficial de fornecedores.</p>}
         <label className="block text-sm font-semibold">Produtos<select aria-label="Produtos" className="field" disabled={!client || saving} value={productId} onChange={(event) => setProductId(event.target.value)}>
           <option value="">Selecione um produto</option>
           {categories.map((category) => {

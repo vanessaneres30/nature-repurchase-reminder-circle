@@ -1,9 +1,9 @@
 # Catálogo e relatório de pedidos
 
-- [ ] Disponibilizar 100 produtos com valores automáticos — aguarda lista de preços ou autorização para valores demonstrativos.
+- [x] Disponibilizar 100 produtos com valores automáticos sugeridos, definidos a pedido de Vanessa; não são preços oficiais de fornecedores.
 - [x] Preparar seleção de vários produtos e registro conjunto, preservando os lembretes individuais; testes automatizados aprovados.
 - [x] Mostrar total acumulado por cliente e relatório de pedidos para WhatsApp; verificado na conta de Vanessa.
-- [ ] Conferir registro completo na conta conectada — aguarda definição dos preços; catálogo e relatório existentes já conferidos no celular e computador.
+- [x] Conferir registro completo na conta conectada com os preços definidos: dois produtos somaram R$ 114,80, persistiram após recarregar e apareceram no relatório; pedidos de teste removidos.
 
 # Hospedagem na Vercel
 
