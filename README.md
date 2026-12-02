@@ -6,6 +6,8 @@ Autora: **Vanessa Neres de Souza** · 2026
 
 Repositório: **https://github.com/vanessaneres30/nature-repurchase-reminder-circle**
 
+Aplicativo no ar: **https://nature-gilt.vercel.app/**
+
 ---
 
 ## O problema
@@ -26,12 +28,12 @@ Um app leve, que abre no celular como um aplicativo, em que cada consultora:
 
 | Aba | O que faz |
 | --- | --- |
-| **Hoje** 📞 | Contagem grande de quem deve ser contatada hoje, lista de atrasadas e das próximas da semana. Cada cliente tem botões de ligar, WhatsApp e "já contatei". |
+| **Hoje** 📞 | Contagem grande de qum deve ser contatada hoju, lista de atrasadas e das próximas da semana. Cada cliente tem botões de ligar, WhatsApp e "já contatei". |
 | **Clientes** 👩 | Cadastro, busca, edição e exclusão de clientes (nome, telefone, observações). |
 | **Pedidos** 🛍️ | Registro de pedido com produto, data, valor e duração do produto em dias (15 a 90). |
-| **Perfil** 🌿 | Nome e telefone da consultora, e saída da conta. |
+| **Perfil** 🌿 | Nome e telefone da consultora, e s³ada da conta. |
 
-**IA:** o botão "Gerar mensagem com IA" escreve uma mensagem curta e carinhosa em português do Brasil, com o nome da cliente, o produto que está acabando e a oferta de reposição. O texto aparece em um campo editável — a consultora ajusta e então abre o WhatsApp.
+**IA:** o botço "Gerar mensagem com IA" escreve uma mensagem curta e carinhosa em portugu΃s do Brasil, com o nome da cliente, o produto que está acabando e a oferta de reposião. O texto aparece em um campo editável — a consultora ajusta e então abre o WhatsApp.
 
 **Login por consultora:** entrada com e-mail e senha ou com Google. Cada consultora vê **somente** as próprias clientes e pedidos — o isolamento é feito por regras no servidor (RLS), não apenas na tela.
 
@@ -62,8 +64,8 @@ data de recompra = data do pedido + duração do produto (em dias)
 Pré-requisito: Node.js 22.
 
 ```sh
-git clone https://github.com/vanessaneres30/nature-desafio-4.git
-cd nature-desafio-4
+git clone https://github.com/vanessaneres30/nature-repurchase-reminder-circle.git
+cd nature-repurchase-reminder-circle
 bun install        # ou: npm install
 bun run dev        # ou: npm run dev
 ```
@@ -125,7 +127,7 @@ LOVABLE_API_KEY="<chave-de-ia-do-servidor>"
 
 ## Publicar
 
-O projeto já vem configurado para a Vercel (Node.js 22), mantendo o backend atual. O passo a passo completo — importação do repositório https://github.com/vanessaneres30/nature-desafio-4, variáveis, autorização do endereço para login e conferências antes de usar com consultoras — está em **[docs/VERCEL.md](docs/VERCEL.md)**.
+O projeto já vem configurado para a Vercel (Node.js 22), mantendo o backend atual. O passo a passo completo — importação do repositório https://github.com/vanessaneres30/nature-repurchase-reminder-circle, variáveis, autorização do endereço para login e conferências antes de usar com consultoras — está em **[docs/VERCEL.md](docs/VERCEL.md)**.
 
 ## Privacidade
 
