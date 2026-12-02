@@ -7,7 +7,15 @@ import { addClientFor, createConsultora, isAdmin, listConsultoras } from "@/lib/
 import { viaLovable } from "@/lib/remote";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Naturê — Administração" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Naturê — Administração" },
+    { name: "description", content: "Administração de consultoras e clientes da Naturê." },
+    { property: "og:title", content: "Naturê — Administração" },
+    { property: "og:description", content: "Área administrativa de consultoras e clientes da Naturê." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: Admin,
 });
 

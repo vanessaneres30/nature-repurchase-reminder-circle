@@ -10,6 +10,7 @@ const generateAi = viaLovable(generateWhatsappMessage, "ai");
 import { actions, diffDays, reminderDate, resetStore, today, useData, waLink, whatsappMessage, type Client, type Order, type Profile } from "@/lib/store";
 import { toast } from "sonner";
 import { Guide } from "@/components/Guide";
+import { OrderEntry } from "@/components/OrderEntry";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -27,8 +28,6 @@ export const Route = createFileRoute("/_authenticated/painel")({
 
 type Tab = "hoje" | "clientes" | "pedidos" | "guia" | "perfil";
 const fail = (e: unknown) => toast.error(e instanceof Error ? e.message : "Algo deu errado");
-const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 
 function App() {
   const { clients, orders, profile, ready, error } = useData();
@@ -47,7 +46,7 @@ function App() {
         {error && <p role="alert" className="mb-3 rounded-xl bg-destructive p-3 text-sm text-destructive-foreground">{error}</p>}
         {tab === "hoje" && <Today orders={orders} byId={byId} consultora={profile.name} />}
         {tab === "clientes" && <Clients clients={clients} orders={orders} />}
-        {tab === "pedidos" && <Orders clients={clients} orders={orders} byId={byId} />}
+        {tab === "pedidos" && <OrderEntry clients={clients} orders={orders} />}
         {tab === "guia" && <Guide />}
         {tab === "perfil" && <ProfileTab profile={profile} />}
       </main>
@@ -156,40 +155,6 @@ function Clients({ clients, orders }: { clients: Client[]; orders: Order[] }) {
     </div>
   );
 }
-
-function Orders({ clients, orders, byId }: { clients: Client[]; orders: Order[]; byId: Record<string, Client> }) {
-  const [clientId, setClientId] = useState(""); const [product, setProduct] = useState(""); const [date, setDate] = useState(today());
-  const [days, setDays] = useState(30); const [value, setValue] = useState("");
-  const list = [...orders].filter((o) => byId[o.clientId]).sort((a, b) => b.date.localeCompare(a.date));
-  return (
-    <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
-      <form className="space-y-2 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); if (!clientId || !product) return; actions.addOrder({ clientId, product, date, days, value: Number(value.replace(",", ".")) || 0 }).catch(fail); setProduct(""); setValue(""); }}>
-        <h2 className="font-display text-xl">Novo pedido</h2>
-        <label className="block text-sm font-semibold">Cliente<select className="field" required value={clientId} onChange={(e) => setClientId(e.target.value)}>
-          <option value="">Escolha a cliente</option>
-          {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select></label>
-        <label className="block text-sm font-semibold">Produto<input className="field" required value={product} onChange={(e) => setProduct(e.target.value)} /></label>
-        <div className="grid grid-cols-2 gap-2">
-          <label className="text-sm font-semibold">Data<input type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} /></label>
-          <label className="text-sm font-semibold">Valor (R$)<input className="field" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} /></label>
-        </div>
-        <p id="dur-label" className="text-sm font-semibold">Dura quantos dias?</p>
-        <div role="group" aria-labelledby="dur-label" className="flex gap-2">{[15, 30, 45, 60, 90].map((n) => (
-          <button type="button" key={n} aria-pressed={days === n} onClick={() => setDays(n)} className={`min-h-11 flex-1 rounded-xl border py-2 text-sm font-bold ${days === n ? "bg-primary text-primary-foreground" : "bg-background"}`}>{n}</button>))}</div>
-        <p className="text-sm" aria-live="polite">Lembrete em <b>{fmt(addDaysSafe(date, days))}</b></p>
-        <button className="btn-primary w-full">Registrar pedido</button>
-      </form>
-      <ul className="space-y-2" aria-label="Pedidos registrados">{list.map((o) => (
-        <li key={o.id} className="rounded-2xl border bg-card p-4">
-          <div className="flex justify-between"><p className="font-bold">{byId[o.clientId]!.name}</p><p className="font-semibold">{brl(o.value)}</p></div>
-          <p className="text-sm text-muted-foreground">{o.product} · {fmt(o.date)} → repor {fmt(reminderDate(o))}{o.contacted ? " · ✓ contatada" : ""}</p>
-          <button type="button" onClick={() => actions.removeOrder(o.id).catch(fail)} aria-label={`Excluir pedido ${o.product} de ${byId[o.clientId]!.name}`} className="mt-1 min-h-11 text-sm font-semibold text-destructive">Excluir</button>
-        </li>))}</ul>
-    </div>
-  );
-}
-const addDaysSafe = (d: string, n: number) => reminderDate({ date: d || today(), days: n } as Order);
 
 function ProfileTab({ profile }: { profile: Profile }) {
   const [name, setName] = useState(profile.name); const [phone, setPhone] = useState(profile.phone);

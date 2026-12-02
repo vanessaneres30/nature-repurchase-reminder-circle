@@ -50,12 +50,12 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
     <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
       <form aria-label="Novo Pedido" className="space-y-4" onSubmit={(event) => { event.preventDefault(); void save(); }}>
         <h2 className="font-display text-2xl">Novo Pedido</h2>
-        <label className="block text-sm font-semibold">Cliente<select className="field" required disabled={saving} value={clientId} onChange={(event) => changeClient(event.target.value)}>
+        <label className="block text-sm font-semibold">Cliente<select aria-label="Cliente" className="field" required disabled={saving} value={clientId} onChange={(event) => changeClient(event.target.value)}>
           <option value="">Escolha a cliente</option>
           {clients.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
         </select></label>
         {pendingPrices && <p role="status" className="text-sm text-muted-foreground">Catálogo com 100 produtos. Valores aguardando definição; produtos sem preço não podem ser registrados.</p>}
-        <label className="block text-sm font-semibold">Produtos<select className="field" disabled={!client || saving} value={productId} onChange={(event) => setProductId(event.target.value)}>
+        <label className="block text-sm font-semibold">Produtos<select aria-label="Produtos" className="field" disabled={!client || saving} value={productId} onChange={(event) => setProductId(event.target.value)}>
           <option value="">Selecione um produto</option>
           {categories.map((category) => {
             const products = catalog.filter((row) => row.category === category);
