@@ -17,10 +17,67 @@ const catalog = [
   { id: "batom", category: "Batons", name: "Batom Rosa", price: 24.9 },
   { id: "pending", category: "Esmaltes", name: "Esmalte sem preço", price: null },
 ];
-beforeEach(() => { mocks.addOrders.mockReset(); mocks.addOrders.mockResolvedValue(undefined); });
-afterEach(cleanup);
+beforeEach(() => {
+  vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+  mocks.addOrders.mockReset(); mocks.addOrders.mockResolvedValue(undefined);
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("New order selection", () => {
+  it("requires opting in to edit and stores the manual price in totals and reports without changing the catalog", async () => {
+    const { rerender } = render(<OrderEntry clients={clients} orders={[]} catalog={catalog} />);
+    fireEvent.change(screen.getByLabelText("Cliente"), { target: { value: "rose" } });
+    fireEvent.change(screen.getByLabelText("Produtos"), { target: { value: "perfume" } });
+    expect(screen.getByLabelText("Valor")).toHaveAttribute("readonly");
+    fireEvent.click(screen.getByRole("checkbox", { name: "Editar valor do pedido?" }));
+    expect(screen.getByLabelText("Valor")).not.toHaveAttribute("readonly");
+    fireEvent.change(screen.getByLabelText("Valor"), { target: { value: "79,90" } });
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar produto" }));
+    expect(screen.getByTestId("client-total")).toHaveTextContent("79,90");
+    fireEvent.click(screen.getByRole("button", { name: "Registrar pedidos selecionados" }));
+    const order: Order = { id: "manual", clientId: "rose", product: "Perfume Floral", value: 79.9, date: "2026-12-02", days: 30 };
+    await waitFor(() => expect(mocks.addOrders).toHaveBeenCalledWith([{ clientId: order.clientId, product: order.product, value: 79.9, date: order.date, days: order.days }]));
+    rerender(<OrderEntry clients={clients} orders={[order]} catalog={catalog} />);
+    await waitFor(() => {
+      const report = screen.getByLabelText("Relatório de pedidos registrados");
+      expect(report instanceof HTMLTextAreaElement ? report.value : "").toContain("Perfume Floral — R$ 79,90");
+    });
+    expect(screen.getByTestId("client-total")).toHaveTextContent("79,90");
+    expect(decodeURIComponent(screen.getByRole("link", { name: "Enviar relatório pelo WhatsApp" }).getAttribute("href") ?? "")).toContain("Valor Total: R$ 79,90");
+    expect(catalog[0]?.price).toBe(89.9);
+  });
+  it("restores suggested prices when unchecked or another product is selected", () => {
+    render(<OrderEntry clients={clients} orders={[]} catalog={catalog} />);
+    fireEvent.change(screen.getByLabelText("Cliente"), { target: { value: "rose" } });
+    fireEvent.change(screen.getByLabelText("Produtos"), { target: { value: "perfume" } });
+    const checkbox = screen.getByRole("checkbox", { name: "Editar valor do pedido?" });
+    fireEvent.click(checkbox);
+    fireEvent.change(screen.getByLabelText("Valor"), { target: { value: "79,90" } });
+    fireEvent.click(checkbox);
+    expect(screen.getByLabelText("Valor")).toHaveValue("R$ 89,90");
+    fireEvent.click(checkbox);
+    fireEvent.change(screen.getByLabelText("Produtos"), { target: { value: "batom" } });
+    expect(checkbox).not.toBeChecked();
+    expect(screen.getByLabelText("Valor")).toHaveValue("R$ 24,90");
+    expect(screen.getByLabelText("Valor")).toHaveAttribute("readonly");
+  });
+  it.each(["", "-1", "abc", "79,999", "Infinity"])("blocks invalid manual price %s", (value) => {
+    render(<OrderEntry clients={clients} orders={[]} catalog={catalog} />);
+    fireEvent.change(screen.getByLabelText("Cliente"), { target: { value: "rose" } });
+    fireEvent.change(screen.getByLabelText("Produtos"), { target: { value: "perfume" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Editar valor do pedido?" }));
+    fireEvent.change(screen.getByLabelText("Valor"), { target: { value } });
+    expect(screen.getByRole("button", { name: "Adicionar produto" })).toBeDisabled();
+    expect(mocks.addOrders).not.toHaveBeenCalled();
+  });
+  it.each(["0", "79.90"])("accepts valid manual price %s", (value) => {
+    render(<OrderEntry clients={clients} orders={[]} catalog={catalog} />);
+    fireEvent.change(screen.getByLabelText("Cliente"), { target: { value: "rose" } });
+    fireEvent.change(screen.getByLabelText("Produtos"), { target: { value: "perfume" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Editar valor do pedido?" }));
+    fireEvent.change(screen.getByLabelText("Valor"), { target: { value } });
+    expect(screen.getByRole("button", { name: "Adicionar produto" })).toBeEnabled();
+  });
   it("fills the fixed price, sums selections and registers both products", async () => {
     const { rerender } = render(<OrderEntry clients={clients} orders={[]} catalog={catalog} />);
     fireEvent.change(screen.getByLabelText("Cliente"), { target: { value: "rose" } });

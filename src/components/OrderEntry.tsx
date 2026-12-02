@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus, Trash2, Send, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { actions, today, reminderDate, waLink, type Client, type Order } from "@/lib/store";
 import { productCatalog, catalogCategories, type CatalogProduct } from "@/lib/product-catalog";
 import { clientOrders, money, ordersTotal, orderReport } from "@/lib/order-summary";
@@ -13,6 +14,8 @@ const failure = (error: unknown) => toast.error(error instanceof Error ? error.m
 export function OrderEntry({ clients, orders, catalog = productCatalog }: { clients: Client[]; orders: Order[]; catalog?: CatalogProduct[] }) {
   const [clientId, setClientId] = useState("");
   const [productId, setProductId] = useState("");
+  const [editValue, setEditValue] = useState(false);
+  const [manualValue, setManualValue] = useState("");
   const [date, setDate] = useState(today());
   const [days, setDays] = useState(30);
   const [items, setItems] = useState<SelectedItem[]>([]);
@@ -20,6 +23,9 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
   const [reportOpen, setReportOpen] = useState(false);
   const client = clients.find((row) => row.id === clientId);
   const product = catalog.find((row) => row.id === productId);
+  const validManualValue = /^\d+(?:[,.]\d{1,2})?$/.test(manualValue.trim());
+  const value = editValue ? (validManualValue ? Number(manualValue.trim().replace(",", ".")) : null) : product?.price;
+  const validValue = value !== null && value !== undefined && Number.isFinite(value) && value >= 0;
   const registered = client ? clientOrders(orders, client.id) : [];
   const selectedTotal = ordersTotal(items);
   const total = ordersTotal([...registered, ...items]);
@@ -29,12 +35,12 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
   const validPhone = Boolean(client && client.phone.replace(/\D/g, "").length >= 10);
   const changeClient = (id: string) => {
     if (items.length && !window.confirm("Trocar a cliente e descartar os produtos ainda não registrados?")) return;
-    setClientId(id); setItems([]); setReportOpen(false);
+    setClientId(id); setItems([]); setReportOpen(false); setProductId(""); setEditValue(false); setManualValue("");
   };
   const add = () => {
-    if (!client || !product || product.price === null || !date) return;
-    setItems((rows) => [...rows, { key: (rows.at(-1)?.key ?? 0) + 1, product: product.name, value: product.price ?? 0, date, days }]);
-    setProductId("");
+    if (!client || !product || product.price === null || !date || !validValue || value === null || value === undefined) return;
+    setItems((rows) => [...rows, { key: (rows.at(-1)?.key ?? 0) + 1, product: product.name, value, date, days }]);
+    setProductId(""); setEditValue(false); setManualValue("");
   };
   const save = async () => {
     if (!client || items.length === 0 || saving) return;
@@ -56,7 +62,7 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
         </select></label>
         {pendingPrices && <p role="status" className="text-sm text-muted-foreground">Catálogo com 100 produtos. Valores aguardando definição; produtos sem preço não podem ser registrados.</p>}
         {!pendingPrices && <p className="text-sm text-muted-foreground">Preços sugeridos em reais; não correspondem a uma tabela oficial de fornecedores.</p>}
-        <label className="block text-sm font-semibold">Produtos<select aria-label="Produtos" className="field" disabled={!client || saving} value={productId} onChange={(event) => setProductId(event.target.value)}>
+        <label className="block text-sm font-semibold">Produtos<select aria-label="Produtos" className="field" disabled={!client || saving} value={productId} onChange={(event) => { setProductId(event.target.value); setEditValue(false); setManualValue(""); }}>
           <option value="">Selecione um produto</option>
           {categories.map((category) => {
             const products = catalog.filter((row) => row.category === category);
@@ -65,14 +71,19 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
         </select></label>
         <div className="grid grid-cols-2 gap-3">
           <label className="text-sm font-semibold">Data<input type="date" required disabled={saving} className="field" value={date} onChange={(event) => setDate(event.target.value)} /></label>
-          <label className="text-sm font-semibold">Valor<input className="field" readOnly aria-live="polite" value={product?.price !== null && product?.price !== undefined ? money(product.price) : "—"} /></label>
+          <label className="text-sm font-semibold">Valor<input className="field" readOnly={!editValue} disabled={saving} inputMode="decimal" aria-invalid={editValue && !validValue} aria-describedby={editValue ? "order-value-help" : undefined} value={editValue ? manualValue : product?.price !== null && product?.price !== undefined ? money(product.price) : "—"} onChange={(event) => setManualValue(event.target.value)} /></label>
         </div>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold">
+          <Checkbox checked={editValue} disabled={!product || product.price === null || saving} onCheckedChange={(checked) => { setEditValue(checked === true); setManualValue(product?.price?.toFixed(2).replace(".", ",") ?? ""); }} />
+          Editar valor do pedido?
+        </label>
+        {editValue && <p id="order-value-help" className={validValue ? "text-sm text-muted-foreground" : "text-sm text-destructive"} role={validValue ? "status" : "alert"}>{validValue ? "Informe o valor em reais. A alteração vale apenas para este produto no pedido." : "Informe um valor igual ou maior que zero, com até duas casas decimais (ex.: 79,90)."}</p>}
         <fieldset disabled={saving}>
           <legend className="mb-2 text-sm font-semibold">Dura quantos dias?</legend>
           <div className="grid grid-cols-5 gap-2">{[15, 30, 45, 60, 90].map((value) => <Button type="button" key={value} aria-pressed={days === value} variant={days === value ? "default" : "outline"} className="h-11 px-1" onClick={() => setDays(value)}>{value}</Button>)}</div>
         </fieldset>
         <p className="text-sm" aria-live="polite">Lembrete em <b>{shortDate(reminderDate({ date: date || today(), days }))}</b></p>
-        <Button type="button" className="min-h-11 w-full" variant="outline" disabled={!client || !product || product.price === null || !date || saving} onClick={add}><Plus />Adicionar produto</Button>
+        <Button type="button" className="min-h-11 w-full" variant="outline" disabled={!client || !product || product.price === null || !date || !validValue || saving} onClick={add}><Plus />Adicionar produto</Button>
         {items.length > 0 && <ul aria-label="Produtos selecionados" className="divide-y border-y">{items.map((item) => <li key={item.key} className="flex items-center gap-3 py-3">
           <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{item.product}</p><p className="text-xs text-muted-foreground">{shortDate(item.date)} · lembrete em {item.days} dias</p><p className="text-sm">{money(item.value)}</p></div>
           <Button type="button" size="icon" variant="ghost" className="h-11 w-11 shrink-0 text-destructive" disabled={saving} aria-label={`Remover ${item.product} da seleção`} title="Remover produto" onClick={() => setItems((rows) => rows.filter((row) => row.key !== item.key))}><Trash2 /></Button>

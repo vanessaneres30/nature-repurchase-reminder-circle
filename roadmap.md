@@ -1,3 +1,8 @@
+# Edição manual do valor do produto
+
+- [x] Liberar o campo Valor somente ao marcar “Editar valor do pedido?”, preservando o catálogo e usando o valor informado no total e no relatório.
+- [x] Atualizar o Guia no app e no documento; registro de R$ 79,90 e persistência conferidos na conta de Vanessa, com pedido de teste removido.
+
 # Revisão ortográfica e de concordância
 
 - [x] Revisar README, guia da consultora, licença e textos visíveis do app, sem alterar funcionalidades; testes e conferência visual aprovados.

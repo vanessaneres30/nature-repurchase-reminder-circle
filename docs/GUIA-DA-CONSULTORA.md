@@ -40,7 +40,7 @@ Para apagar uma cliente, toque em **Excluir** e confirme. Atenção: os pedidos 
 1. Toque na aba **Pedidos**.
 2. Em **Novo Pedido**, escolha a **Cliente** na lista (cadastre a cliente antes, se ainda não existir).
 3. Em **Produtos**, escolha no catálogo com **100 produtos**, separados por categoria: perfumes, batons, esmaltes, hidratantes, balms, protetores solares, shampoos, condicionadores, cremes de pentear, sombras, pós faciais, blushes, bases, máscaras de cílios, lápis de olho, óleos corporais, máscaras capilares, cuidados faciais, maquiagem e cuidados corporais.
-4. O **Valor** aparece **sozinho** assim que o produto é escolhido — você não digita o preço. São preços sugeridos, em reais, e não correspondem a uma tabela oficial de fornecedores.
+4. O **Valor** aparece automaticamente assim que o produto é escolhido. São preços sugeridos, em reais, e não correspondem a uma tabela oficial de fornecedores. Para usar outro preço, marque **Editar valor do pedido?** e digite o valor combinado no campo **Valor**, antes de tocar em **Adicionar produto**. Informe um valor igual ou maior que zero, com até duas casas decimais (ex.: `79,90`). Ao desmarcar a opção, o preço sugerido é restaurado. Ao escolher outro produto, marque a opção novamente se quiser ajustar o preço dele.
 5. Confira a **Data** (já vem com a de hoje; mude se o pedido foi em outro dia) e toque em **Dura quantos dias?** — **15, 30, 45, 60 ou 90**.
 6. Confira a frase **"Lembrete em …"**: é o dia em que a cliente deve precisar repor.
 7. Toque em **Adicionar produto**. O item entra na lista de **produtos selecionados**, com data, lembrete e valor.
@@ -61,6 +61,8 @@ Abaixo da lista de produtos aparece o resumo, somado automaticamente:
 | **Valor Total** | A soma dos dois — o acumulado daquela cliente. |
 
 O **Valor Total** muda a cada produto adicionado ou removido. Cada produto guardado mantém o preço do dia da venda: mudar um preço no catálogo não altera pedidos antigos.
+
+O valor informado manualmente entra na soma e, após o registro, no relatório da consultora e da cliente. A alteração vale somente para aquele produto no pedido; não muda o catálogo nem os pedidos anteriores.
 
 ---
 
@@ -117,7 +119,7 @@ Em cada cartão de cliente:
 
 **O botão de enviar relatório está apagado.** O telefone da cliente é inválido, ela ainda não tem pedido registrado ou há produtos esperando para ser registrados.
 
-**Posso usar outro preço?** Os valores do catálogo são sugestões. O preço fica guardado no pedido: se você combinar outro valor com a cliente, ajuste o pedido depois de registrá-lo.
+**Posso usar outro preço?** Sim. Após escolher o produto, marque **Editar valor do pedido?** e altere o campo **Valor** antes de tocar em **Adicionar produto**. O preço informado fica guardado no pedido e aparece no total e no relatório, sem alterar o catálogo ou os pedidos anteriores.
 
 **Usei o app antes sem conta.** As clientes salvas no aparelho são trazidas automaticamente para a sua conta no primeiro acesso.
 

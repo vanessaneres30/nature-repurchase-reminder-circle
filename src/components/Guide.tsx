@@ -29,7 +29,8 @@ export function Guide() {
         <ol className="list-decimal space-y-1 pl-5">
           <li>Na aba <b>Pedidos</b>, escolha a <b>Cliente</b> na lista.</li>
           <li>Em <b>Produtos</b>, escolha no catálogo com <b>100 produtos</b> separados por categoria: perfumes, batons, esmaltes, hidratantes, balms, protetores solares, shampoos, condicionadores, cremes de pentear, sombras, pós faciais, blushes, bases, máscaras de cílios, lápis de olho, óleos corporais, máscaras capilares, cuidados faciais, maquiagem e cuidados corporais.</li>
-          <li>O <b>Valor</b> aparece <b>sozinho</b> assim que o produto é escolhido — você não digita o preço. São preços sugeridos, em reais, que não correspondem a uma tabela oficial de fornecedores.</li>
+          <li>O <b>Valor</b> aparece automaticamente assim que o produto é escolhido. São preços sugeridos, em reais, que não correspondem a uma tabela oficial de fornecedores.</li>
+          <li>Para usar um preço diferente, marque <b>Editar valor do pedido?</b> e digite o valor combinado no campo <b>Valor</b>, antes de tocar em <b>Adicionar produto</b>. Informe um valor igual ou maior que zero, com até duas casas decimais (ex.: 79,90). Ao desmarcar a opção, o preço sugerido é restaurado. Ao escolher outro produto, marque a opção novamente se quiser ajustar o preço dele.</li>
           <li>Confira a <b>Data</b> (já vem com a de hoje) e toque em <b>Dura quantos dias?</b> — 15, 30, 45, 60 ou 90.</li>
           <li>Confira <b>"Lembrete em …"</b> e toque em <b>Adicionar produto</b>.</li>
           <li>Repita a escolha para lançar <b>vários produtos no mesmo pedido</b>. A lixeira tira um item da seleção.</li>
@@ -45,6 +46,7 @@ export function Guide() {
           <li><b>Valor Total</b> — a soma dos dois, ou seja, o acumulado daquela cliente. Ele muda a cada produto adicionado ou removido.</li>
         </ul>
         <p>Cada produto guardado mantém o preço do dia da venda: mudar um preço no catálogo não altera pedidos antigos.</p>
+        <p>O valor informado manualmente entra na soma e, após o registro, no relatório da consultora e da cliente. A alteração vale somente para aquele produto no pedido; não muda o catálogo nem os pedidos anteriores.</p>
         <p><b>Relatório para a cliente:</b> no lado direito da aba <b>Pedidos</b>, escolha a cliente e toque em <b>Ver relatório</b>. O texto traz o nome da cliente, cada pedido com data, produto e valor, a quantidade de itens e o <b>Valor Total</b>.</p>
         <p>Toque em <b>Enviar relatório pelo WhatsApp</b> e o WhatsApp abre com o relatório pronto, no número da cliente. O relatório é enviado do <b>seu</b> número: revise o texto antes de tocar em enviar.</p>
         <p>O botão só funciona com <b>WhatsApp com DDD</b> cadastrado (ex.: 11987654321, sem o +55) e pelo menos um pedido já registrado. Produtos ainda não registrados não entram no relatório — registre-os primeiro.</p>
