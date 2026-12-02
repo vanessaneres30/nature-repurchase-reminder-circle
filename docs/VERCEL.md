@@ -1,6 +1,8 @@
 # Hospedar o Naturê na Vercel
 
-Repositório: **https://github.com/vanessaneres30/nature-desafio-4** (clone: `https://github.com/vanessaneres30/nature-desafio-4.git`)
+Repositório: **https://github.com/vanessaneres30/nature-repurchase-reminder-circle** (clone: `https://github.com/vanessaneres30/nature-repurchase-reminder-circle.git`)
+
+Aplicativo no ar: **https://nature-gilt.vercel.app/**
 
 ## Alcance
 
@@ -10,8 +12,8 @@ O LICENSE, a meta de autora e os avisos de copyright são preservados. O GitHub 
 
 ## Publicar
 
-1. O repositório de destino é **https://github.com/vanessaneres30/nature-desafio-4** (clone: `git clone https://github.com/vanessaneres30/nature-desafio-4.git`). Antes de importar, confira que ele contém `vercel.json` e a configuração atual de `vite.config.ts` deste projeto. Receber o link não conecta a sincronização: a conexão é feita no menu Git da Lovable e cria um repositório novo, não vincula um já existente. Se este repositório foi preenchido manualmente, atualize-o com o código preparado aqui.
-2. Entre em https://vercel.com/new, conecte sua conta do GitHub e importe `vanessaneres30/nature-desafio-4`.
+1. O repositório de destino é **https://github.com/vanessaneres30/nature-repurchase-reminder-circle** (clone: `git clone https://github.com/vanessaneres30/nature-repurchase-reminder-circle.git`). Antes de importar, confira que ele contém `vercel.json` e a configuração atual de `vite.config.ts` deste projeto. Receber o link não conecta a sincronização: a conexão é feita no menu Git da Lovable e cria um repositório novo, não vincula um já existente. Se este repositório foi preenchido manualmente, atualize-o com o código preparado aqui.
+2. Entre em https://vercel.com/new, conecte sua conta do GitHub e importe `vanessaneres30/nature-repurchase-reminder-circle`.
 3. Use **Framework Preset: Other** e **Node.js: 22.x**. Os comandos estão em `vercel.json`.
 4. **Não configure Output Directory.** O adaptador gera o formato completo da Vercel, incluindo as funções. Não use uma regra que mande todas as páginas para `index.html`.
 5. Cadastre as variáveis abaixo em **Settings → Environment Variables**, para Production e Preview. Os valores públicos de conexão estão no `.env` do projeto; copie-os diretamente, sem alterar o endereço ou a chave.
@@ -29,12 +31,12 @@ Não coloque segredos no GitHub nem use o prefixo `VITE_` para a chave de IA. N�
 
 **IA:** a chave usada na hospedagem Lovable não é transferida automaticamente para a Vercel. A geração de mensagens depende de configurar uma credencial válida e autorizada para o gateway no ambiente da Vercel; se ela não estiver disponível, essa parte da implantação fica pendente. Não substitua por uma chave de outro provedor sem adaptar a integração.
 
-6. Clique em **Deploy** e guarde o endereço HTTPS atribuído pela Vercel.
+6. Clique em **Deploy** e guarde o endereço HTTPS atribuído pela Vercel. O endereço já publicado é **https://nature-gilt.vercel.app/**.
 7. Autorize esse endereço nas URLs de retorno do login do Lovable Cloud. O Google usa a integração de autenticação da Lovable: confirme também que ela aceita o novo domínio. A confirmação por e-mail e o Google devem ser testados no domínio novo antes de trocar o endereço divulgado.
 
 ## Conferência antes de usar com consultoras
 
-- Abrir `/`, `/auth` e `/painel` diretamente e atualizar cada página.
+- Abrir `/`, `/auth` e `/painel` diretamente e atualizar cada 0ágina.
 - Confirmar que `/painel` sem login leva à tela de entrada.
 - Entrar com uma conta existente e conferir os clientes e pedidos.
 - Cadastrar um cliente de teste, registrar um pedido e conferir que aparecem após atualizar.
