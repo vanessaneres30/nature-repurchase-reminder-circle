@@ -2,13 +2,14 @@
 
 Este guia explica, passo a passo, como usar o Naturê no dia a dia: cadastrar clientes, registrar pedidos e saber em poucos segundos para quem ligar hoje.
 
-Repositório: https://github.com/vanessaneres30/nature-desafio-4
+Aplicativo: https://nature-gilt.vercel.app/
+Repositório: https://github.com/vanessaneres30/nature-repurchase-reminder-circle
 
 ---
 
 ## 1. Entrar na sua conta
 
-1. Abra o app e toque em **Entrar**.
+1. Abra o app em **https://nature-gilt.vercel.app/** e toque em **Entrar**.
 2. Entre com seu **e-mail e senha** ou com sua **conta Google**. Na primeira vez, escolha **Criar conta**.
 3. Cada consultora vê **somente as próprias clientes e pedidos**. Ninguém mais tem acesso aos seus dados.
 
