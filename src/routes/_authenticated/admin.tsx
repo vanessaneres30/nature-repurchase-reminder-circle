@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
 import { addClientFor, createConsultora, isAdmin, listConsultoras } from "@/lib/admin.functions";
+import { viaLovable } from "@/lib/remote";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Naturê — Administração" }, { name: "robots", content: "noindex" }] }),
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 const fail = (e: unknown) => toast.error(e instanceof Error ? e.message : "Algo deu errado");
 
 function Admin() {
-  const check = useServerFn(isAdmin); const list = useServerFn(listConsultoras);
+  const check = viaLovable(useServerFn(isAdmin), "isAdmin"); const list = viaLovable(useServerFn(listConsultoras), "listConsultoras");
   const role = useQuery({ queryKey: ["is-admin"], queryFn: () => check() });
   const cons = useQuery({ queryKey: ["consultoras"], queryFn: () => list(), enabled: !!role.data?.admin });
   return (
@@ -46,7 +47,7 @@ function Admin() {
 }
 
 function NewConsultora() {
-  const qc = useQueryClient(); const create = useServerFn(createConsultora);
+  const qc = useQueryClient(); const create = viaLovable(useServerFn(createConsultora), "createConsultora");
   const [f, setF] = useState({ name: "", email: "", phone: "", password: "" });
   const m = useMutation({ mutationFn: create, onSuccess: () => { toast.success("Consultora cadastrada"); setF({ name: "", email: "", phone: "", password: "" }); qc.invalidateQueries({ queryKey: ["consultoras"] }); }, onError: fail });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
@@ -64,7 +65,7 @@ function NewConsultora() {
 }
 
 function NewClient({ consultoras }: { consultoras: { id: string; name: string; email: string }[] }) {
-  const qc = useQueryClient(); const add = useServerFn(addClientFor);
+  const qc = useQueryClient(); const add = viaLovable(useServerFn(addClientFor), "addClientFor");
   const [f, setF] = useState({ userId: "", name: "", phone: "", notes: "" });
   const m = useMutation({ mutationFn: add, onSuccess: () => { toast.success("Cliente cadastrada"); setF({ ...f, name: "", phone: "", notes: "" }); qc.invalidateQueries({ queryKey: ["consultoras"] }); }, onError: fail });
   return (

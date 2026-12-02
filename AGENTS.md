@@ -34,3 +34,4 @@ use the editor.
 - The signed-in app lives under src/routes/_authenticated/ (panel at /painel); /auth is the public sign-in page — the gate is client-only because the session is in browser storage.
 - External builds target Nitro's Vercel preset on Node.js 22 without SPA rewrites or an output-directory override; Lovable retains its managed target so both hosting paths remain compatible.
 - Admin features check public.has_role(uid,'admin') in server functions (src/lib/admin.functions.ts) before using the service-role client — roles live in user_roles, never on profiles.
+- On *.vercel.app the client sends AI/admin actions to the Lovable deployment's /api/remote (src/lib/remote.ts) with the user's bearer token; shared logic lives in src/lib/actions.server.ts — Vercel lacks the AI and service-role keys.

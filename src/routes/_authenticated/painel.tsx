@@ -5,6 +5,8 @@ import { isAdmin } from "@/lib/admin.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { generateWhatsappMessage } from "@/lib/ai-message.functions";
+import { viaLovable } from "@/lib/remote";
+const generateAi = viaLovable(generateWhatsappMessage, "ai");
 import { actions, diffDays, reminderDate, resetStore, today, useData, waLink, whatsappMessage, type Client, type Order, type Profile } from "@/lib/store";
 import { toast } from "sonner";
 import { Guide } from "@/components/Guide";
@@ -101,7 +103,7 @@ function ContactCard({ o, c, d, consultora }: { o: Order; c: Client; d: number; 
   const ai = async () => {
     setOpen(true); setLoading(true); setErr("");
     try {
-      const r = await generateWhatsappMessage({ data: { name: c.name, product: o.product, days: diffDays(today(), o.date), notes: c.notes } });
+      const r = await generateAi({ data: { name: c.name, product: o.product, days: diffDays(today(), o.date), notes: c.notes } });
       setMsg(r.text);
     } catch (e) { setErr(e instanceof Error ? e.message : "Não foi possível gerar a mensagem"); }
     finally { setLoading(false); }
@@ -192,7 +194,7 @@ const addDaysSafe = (d: string, n: number) => reminderDate({ date: d || today(),
 function ProfileTab({ profile }: { profile: Profile }) {
   const [name, setName] = useState(profile.name); const [phone, setPhone] = useState(profile.phone);
   const navigate = useNavigate(); const qc = useQueryClient();
-  const check = useServerFn(isAdmin); const role = useQuery({ queryKey: ["is-admin"], queryFn: () => check() });
+  const check = viaLovable(useServerFn(isAdmin), "isAdmin"); const role = useQuery({ queryKey: ["is-admin"], queryFn: () => check() });
   const out = async () => { await qc.cancelQueries(); qc.clear(); resetStore(); await supabase.auth.signOut(); navigate({ to: "/auth", replace: true }); };
   return (
     <div className="space-y-4">
