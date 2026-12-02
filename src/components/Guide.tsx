@@ -8,12 +8,13 @@ const Box = ({ title, children }: { title: string; children: React.ReactNode }) 
 export function Guide() {
   return (
     <article className="space-y-4" aria-label="Guia da consultora">
-      <p className="text-sm">Passo a passo para cadastrar clientes, registrar pedidos e saber em poucos segundos para quem ligar hoje.</p>
+      <p className="text-sm">Passo a passo para cadastrar clientes, registrar pedidos escolhendo produtos do catálogo, acompanhar o Valor Total e enviar o relatório pelo WhatsApp.</p>
       <Box title="1. Entrar na sua conta">
         <ol className="list-decimal space-y-1 pl-5">
           <li>Entre com seu <b>e-mail e senha</b> ou com sua <b>conta Google</b>. Na primeira vez, escolha <b>Criar conta</b>.</li>
           <li>Cada consultora vê <b>somente as próprias clientes e pedidos</b>.</li>
         </ol>
+        <p>Na parte de baixo da tela ficam as cinco abas: <b>Hoje</b>, <b>Clientes</b>, <b>Pedidos</b>, <b>Guia</b> e <b>Perfil</b>.</p>
         <p>Dica: na aba <b>Perfil</b>, preencha seu nome e WhatsApp. Seu primeiro nome aparece nas mensagens às clientes.</p>
       </Box>
       <Box title="2. Cadastrar clientes">
@@ -26,13 +27,29 @@ export function Guide() {
       </Box>
       <Box title="3. Registrar pedidos">
         <ol className="list-decimal space-y-1 pl-5">
-          <li>Na aba <b>Pedidos</b>, escolha a <b>Cliente</b>, o <b>Produto</b>, a <b>Data</b> e o <b>Valor</b>.</li>
-          <li>Em <b>Dura quantos dias?</b>, toque em 15, 30, 45, 60 ou 90.</li>
-          <li>Confira <b>"Lembrete em …"</b> e toque em <b>Registrar pedido</b>.</li>
+          <li>Na aba <b>Pedidos</b>, escolha a <b>Cliente</b> na lista.</li>
+          <li>Em <b>Produtos</b>, escolha no catálogo com <b>100 produtos</b> separados por categoria: perfumes, batons, esmaltes, hidratantes, balms, protetores solares, shampoos, condicionadores, cremes de pentear, sombras, pós faciais, blushs, bases, máscaras de cílios, lápis de olho, óleos corporais, máscaras capilares, cuidados faciais, maquiagem e cuidados corporais.</li>
+          <li>O <b>Valor</b> aparece <b>sozinho</b> assim que o produto é escolhido — você não digita preço. São preços sugeridos, em reais, que não correspondem a uma tabela oficial de fornecedores.</li>
+          <li>Confira a <b>Data</b> (já vem com a de hoje) e toque em <b>Dura quantos dias?</b> — 15, 30, 45, 60 ou 90.</li>
+          <li>Confira <b>"Lembrete em …"</b> e toque em <b>Adicionar produto</b>.</li>
+          <li>Repita a escolha para lançar <b>vários produtos no mesmo pedido</b>. A lixeira tira um item da seleção.</li>
+          <li>Toque em <b>Registrar pedidos selecionados</b>.</li>
         </ol>
         <p><b>Data do pedido + dias de duração = dia do lembrete.</b> Ex.: pedido em 1º de março, dura 30 dias → lembrete em 31 de março.</p>
       </Box>
-      <Box title="4. Usar a aba Hoje">
+      <Box title="4. Valor Total e relatório">
+        <p>Abaixo da lista de produtos, o resumo soma tudo automaticamente:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li><b>Pedidos registrados</b> — tudo o que a cliente já comprou antes.</li>
+          <li><b>Produtos selecionados</b> — a soma dos produtos que você acabou de escolher e ainda não registrou.</li>
+          <li><b>Valor Total</b> — a soma dos dois, ou seja, o acumulado daquela cliente. Ele muda a cada produto adicionado ou removido.</li>
+        </ul>
+        <p>Cada produto guardado mantém o preço do dia da venda: mudar um preço no catálogo não altera pedidos antigos.</p>
+        <p><b>Relatório para a cliente:</b> no lado direito da aba <b>Pedidos</b>, escolha a cliente e toque em <b>Ver relatório</b>. O texto traz o nome da cliente, cada pedido com data, produto e valor, a quantidade de itens e o <b>Valor Total</b>.</p>
+        <p>Toque em <b>Enviar relatório pelo WhatsApp</b> e o WhatsApp abre com o relatório pronto, no número da cliente. O relatório é enviado do <b>seu</b> número: revise o texto antes de tocar em enviar.</p>
+        <p>O botão só funciona com <b>WhatsApp com DDD</b> cadastrado (ex.: 11987654321, sem +55) e pelo menos um pedido já registrado. Produtos ainda não registrados não entram no relatório — registre-os primeiro.</p>
+      </Box>
+      <Box title="5. Usar a aba Hoje">
         <p><b>Ligar hoje</b> mostra quantas clientes precisam repor hoje ou estão atrasadas, e quantas nos próximos 7 dias.</p>
         <ul className="list-disc space-y-1 pl-5">
           <li><b>Ligar</b> — abre a ligação.</li>
@@ -42,9 +59,11 @@ export function Guide() {
         </ul>
         <p><b>Rotina (menos de 5 minutos):</b> comece pelas atrasadas, depois as de hoje; mande o Zap ou ligue; toque em Feito. Quando a cliente comprar de novo, registre o novo pedido — o próximo lembrete é criado sozinho.</p>
       </Box>
-      <Box title="5. Dúvidas comuns">
+      <Box title="6. Dúvidas comuns">
         <p><b>A cliente não aparece em Hoje.</b> Ela só aparece a partir de 7 dias antes do dia de repor, e some depois de Feito.</p>
         <p><b>O WhatsApp abre com número errado.</b> Confira se o telefone tem DDD e não tem +55.</p>
+        <p><b>O Valor Total não bate.</b> Ele soma os pedidos já registrados com os produtos ainda na seleção. Confira a lista de produtos selecionados e os pedidos registrados da cliente.</p>
+        <p><b>O botão de enviar relatório está apagado.</b> Falta telefone válido na cliente, ela ainda não tem pedido registrado ou há produtos esperando para ser registrados.</p>
         <p><b>Funciona no iPhone?</b> Sim. No Safari, toque em Compartilhar → Adicionar à Tela de Início.</p>
       </Box>
     </article>

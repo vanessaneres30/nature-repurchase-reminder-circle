@@ -15,7 +15,7 @@ Repositório: https://github.com/vanessaneres30/nature-repurchase-reminder-circl
 
 Dica: na aba **Perfil**, preencha seu nome e seu WhatsApp. Seu primeiro nome aparece nas mensagens enviadas às clientes.
 
-Na parte de baixo da tela ficam as quatro abas: **Hoje**, **Clientes**, **Pedidos** e **Perfil**.
+Na parte de baixo da tela ficam as cinco abas: **Hoje**, **Clientes**, **Pedidos**, **Guia** e **Perfil**.
 
 ---
 
@@ -38,23 +38,49 @@ Para apagar uma cliente, toque em **Excluir** e confirme. Atenção: os pedidos 
 ## 3. Registrar pedidos
 
 1. Toque na aba **Pedidos**.
-2. Em **Novo pedido**, preencha:
-   - **Cliente** — escolha na lista (cadastre a cliente antes, se ainda não existir).
-   - **Produto** — exemplo: "Hidratante corporal 400 ml".
-   - **Data** — já vem com a data de hoje; mude se o pedido foi em outro dia.
-   - **Valor (R$)** — exemplo: `89,90`.
-3. Em **Dura quantos dias?**, toque em **15, 30, 45, 60 ou 90** — é o tempo que o produto costuma durar.
-4. Confira a frase **"Lembrete em …"**: é o dia em que a cliente deve precisar repor.
-5. Toque em **Registrar pedido**.
+2. Em **Novo Pedido**, escolha a **Cliente** na lista (cadastre a cliente antes, se ainda não existir).
+3. Em **Produtos**, escolha no catálogo com **100 produtos**, separados por categoria: perfumes, batons, esmaltes, hidratantes, balms, protetores solares, shampoos, condicionadores, cremes de pentear, sombras, pós faciais, blushs, bases, máscaras de cílios, lápis de olho, óleos corporais, máscaras capilares, cuidados faciais, maquiagem e cuidados corporais.
+4. O **Valor** aparece **sozinho** assim que o produto é escolhido — você não digita preço. São preços sugeridos, em reais, e não correspondem a uma tabela oficial de fornecedores.
+5. Confira a **Data** (já vem com a de hoje; mude se o pedido foi em outro dia) e toque em **Dura quantos dias?** — **15, 30, 45, 60 ou 90**.
+6. Confira a frase **"Lembrete em …"**: é o dia em que a cliente deve precisar repor.
+7. Toque em **Adicionar produto**. O item entra na lista de **produtos selecionados**, com data, lembrete e valor.
+8. Repita os passos 3 a 7 para lançar **vários produtos no mesmo pedido**. A lixeira tira um item da seleção.
+9. Toque em **Registrar pedidos selecionados**.
 
 A conta é simples: **data do pedido + dias de duração = dia do lembrete**.
 Exemplo: pedido em 1º de março, dura 30 dias → lembrete em 31 de março.
 
-A lista ao lado mostra todos os pedidos, do mais recente para o mais antigo, com o dia de repor. Toque em **Excluir** para remover um pedido lançado por engano.
+### Valor Total
+
+Abaixo da lista de produtos aparece o resumo, somado automaticamente:
+
+| Linha | O que mostra |
+|---|---|
+| **Pedidos registrados** | Tudo o que a cliente já comprou antes. |
+| **Produtos selecionados** | A soma dos produtos que você acabou de escolher e ainda não registrou. |
+| **Valor Total** | A soma dos dois — o acumulado daquela cliente. |
+
+O **Valor Total** muda a cada produto adicionado ou removido. Cada produto guardado mantém o preço do dia da venda: mudar um preço no catálogo não altera pedidos antigos.
 
 ---
 
-## 4. Usar a aba Hoje
+## 4. Relatório de pedidos e envio pelo WhatsApp
+
+No lado direito da aba **Pedidos** fica a área **Pedidos e relatório**, da cliente escolhida.
+
+1. Escolha a cliente.
+2. Toque em **Ver relatório**: o texto traz o nome da cliente, cada pedido com data, produto e valor, a quantidade de itens e o **Valor Total**.
+3. Toque em **Enviar relatório pelo WhatsApp** — o WhatsApp abre com o relatório pronto, no número da cliente.
+
+O relatório sai do **seu** número: revise o texto antes de tocar em enviar.
+
+O botão só funciona quando a cliente tem **WhatsApp com DDD** cadastrado (ex.: `11987654321`, sem +55) e já tem pelo menos um pedido registrado. Produtos ainda não registrados não entram no relatório — registre-os primeiro.
+
+A lista abaixo mostra todos os pedidos da cliente, do mais recente para o mais antigo, com o dia de repor. Toque em **Excluir** para remover um pedido lançado por engano.
+
+---
+
+## 5. Usar a aba Hoje
 
 É a primeira tela do app e responde à pergunta: **para quem eu ligo hoje?**
 
@@ -77,15 +103,21 @@ Em cada cartão de cliente:
 2. Comece pelas **atrasadas**, depois as de **hoje**.
 3. Mande a mensagem pelo **Zap** ou ligue.
 4. Toque em **Feito** em cada uma.
-5. Quando a cliente comprar de novo, registre o **novo pedido** na aba Pedidos — o próximo lembrete é criado sozinho.
+5. Quando a cliente comprar de novo, registre o **novo pedido** na aba Pedidos escolhendo os produtos no catálogo — o próximo lembrete e o **Valor Total** são atualizados sozinhos.
 
 ---
 
-## 5. Dúvidas comuns
+## 6. Dúvidas comuns
 
 **A cliente não aparece em Hoje.** Ela só aparece até 7 dias antes do dia de repor. Confira a data e a duração do pedido na aba Pedidos. Se você já tocou em **Feito**, ela também não aparece mais.
 
 **O WhatsApp não abre com o número certo.** Verifique se o telefone foi cadastrado com DDD e sem o +55.
+
+**O Valor Total não bate.** Ele soma os pedidos já registrados com os produtos ainda na seleção. Confira a lista de produtos selecionados e os pedidos registrados da cliente.
+
+**O botão de enviar relatório está apagado.** Falta telefone válido na cliente, ela ainda não tem pedido registrado ou há produtos esperando para ser registrados.
+
+**Posso usar outro preço?** Os valores do catálogo são sugestões. O preço fica guardado no pedido: se você combinar outro valor com a cliente, ajuste o pedido depois de registrar.
 
 **Usei o app antes sem conta.** As clientes salvas no aparelho são trazidas automaticamente para a sua conta no primeiro acesso.
 
