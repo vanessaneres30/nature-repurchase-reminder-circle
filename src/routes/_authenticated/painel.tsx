@@ -1,5 +1,7 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { isAdmin } from "@/lib/admin.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { generateWhatsappMessage } from "@/lib/ai-message.functions";
@@ -190,6 +192,7 @@ const addDaysSafe = (d: string, n: number) => reminderDate({ date: d || today(),
 function ProfileTab({ profile }: { profile: Profile }) {
   const [name, setName] = useState(profile.name); const [phone, setPhone] = useState(profile.phone);
   const navigate = useNavigate(); const qc = useQueryClient();
+  const check = useServerFn(isAdmin); const role = useQuery({ queryKey: ["is-admin"], queryFn: () => check() });
   const out = async () => { await qc.cancelQueries(); qc.clear(); resetStore(); await supabase.auth.signOut(); navigate({ to: "/auth", replace: true }); };
   return (
     <div className="space-y-4">
@@ -199,6 +202,7 @@ function ProfileTab({ profile }: { profile: Profile }) {
         <label className="block text-sm font-semibold">Seu WhatsApp com DDD<input className="field" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
         <button className="btn-primary w-full">Salvar perfil</button>
       </form>
+      {role.data?.admin && <Link to="/admin" className="btn-primary w-full">Administração</Link>}
       <button type="button" onClick={out} className="btn-outline w-full">Sair da conta</button>
     </div>
   );
