@@ -94,6 +94,11 @@ export const actions = {
   addClient: async (c: Omit<Client, "id">) => run(supabase.from("clients").insert({ user_id: await uidOrThrow(), name: c.name, phone: c.phone, notes: c.notes || null })),
   removeClient: (id: string) => run(supabase.from("clients").delete().eq("id", id)),
   addOrder: async (o: Omit<Order, "id">) => run(supabase.from("orders").insert({ user_id: await uidOrThrow(), client_id: o.clientId, product: o.product, date: o.date, days: o.days, value: o.value })),
+  addOrders: async (orders: Omit<Order, "id">[]) => {
+    if (orders.length === 0) throw new Error("Selecione pelo menos um produto");
+    const userId = await uidOrThrow();
+    return run(supabase.from("orders").insert(orders.map((o) => ({ user_id: userId, client_id: o.clientId, product: o.product, date: o.date, days: o.days, value: o.value }))));
+  },
   toggleContacted: (id: string) => {
     const cur = data.orders.find((o) => o.id === id);
     return run(supabase.from("orders").update({ contacted: !cur?.contacted }).eq("id", id));

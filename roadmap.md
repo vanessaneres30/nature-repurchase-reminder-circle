@@ -1,5 +1,12 @@
 # Hospedagem na Vercel
 
+# Catálogo e relatório de pedidos
+
+- [ ] Disponibilizar 100 produtos com valores automáticos — aguarda lista de preços ou autorização para valores demonstrativos.
+- [ ] Selecionar vários produtos e registrar juntos, preservando os lembretes individuais.
+- [ ] Mostrar total acumulado por cliente e relatório de pedidos para WhatsApp.
+- [ ] Testar seleção, soma, registro e relatório na conta conectada.
+
 - [x] Preparar configuração Vercel preservando o funcionamento na Lovable.
 - [x] Documentar variáveis, login, IA e verificações da publicação.
 - [x] Receber repositório de destino: https://github.com/vanessaneres30/nature-repurchase-reminder-circle.git.
