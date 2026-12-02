@@ -5,6 +5,7 @@ import { useState } from "react";
 import { generateWhatsappMessage } from "@/lib/ai-message.functions";
 import { actions, diffDays, reminderDate, resetStore, today, useData, waLink, whatsappMessage, type Client, type Order, type Profile } from "@/lib/store";
 import { toast } from "sonner";
+import { Guide } from "@/components/Guide";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
   component: App,
 });
 
-type Tab = "hoje" | "clientes" | "pedidos" | "perfil";
+type Tab = "hoje" | "clientes" | "pedidos" | "guia" | "perfil";
 const fail = (e: unknown) => toast.error(e instanceof Error ? e.message : "Algo deu errado");
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
@@ -43,11 +44,12 @@ function App() {
         {tab === "hoje" && <Today orders={orders} byId={byId} consultora={profile.name} />}
         {tab === "clientes" && <Clients clients={clients} orders={orders} />}
         {tab === "pedidos" && <Orders clients={clients} orders={orders} byId={byId} />}
+        {tab === "guia" && <Guide />}
         {tab === "perfil" && <ProfileTab profile={profile} />}
       </main>
       <footer className="px-4 pb-2 pt-4 text-center text-xs text-muted-foreground md:px-8">© 2026 Vanessa Neres de Souza · Naturê</footer>
-      <nav aria-label="Seções do painel" className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:max-w-3xl lg:max-w-5xl">
-        {([["hoje", "📞", "Hoje"], ["clientes", "👩", "Clientes"], ["pedidos", "🛍️", "Pedidos"], ["perfil", "🌿", "Perfil"]] as const).map(([k, i, l]) => (
+      <nav aria-label="Seções do painel" className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-5 border-t bg-card pb-[env(safe-area-inset-bottom)] md:max-w-3xl lg:max-w-5xl">
+        {([["hoje", "📞", "Hoje"], ["clientes", "👩", "Clientes"], ["pedidos", "🛍️", "Pedidos"], ["guia", "📖", "Guia"], ["perfil", "🌿", "Perfil"]] as const).map(([k, i, l]) => (
           <button key={k} type="button" aria-current={tab === k ? "page" : undefined} onClick={() => setTab(k)} className={`flex flex-col items-center py-3 text-sm font-semibold ${tab === k ? "text-primary" : "text-muted-foreground"}`}>
             <span aria-hidden="true" className="text-xl">{i}</span>{l}
           </button>
