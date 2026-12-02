@@ -1,6 +1,6 @@
 # Naturê — Lembretes de recompra para consultoras
 
-Aplicativo web para consultoras autônomas de cosméticos naturais organizarem **clientes, pedidos e lembretes de recompra** — e saberem, em segundos, **para quem ligar hoje?**.
+Aplicativo web para consultoras autônomas de cosméticos naturais organizarem **clientes, pedidos e lembretes de recompra** — e saberem, em segundos, **para quem ligar hoje**.
 
 Autora: **Vanessa Neres de Souza** · 2026
 
@@ -28,14 +28,14 @@ Um app leve, que abre no celular como um aplicativo, em que cada consultora:
 
 | Aba | O que faz |
 | --- | --- |
-| **Hoje** 📞 | Contagem grande de qum deve ser contatada hoju, lista de atrasadas e das próximas da semana. Cada cliente tem botões de ligar, WhatsApp e "já contatei". |
+| **Hoje** 📞 | Mostra quantas clientes devem ser contatadas hoje, além das atrasadas e das próximas da semana. Cada cliente tem botões para ligar, abrir o WhatsApp e marcar o contato como feito. |
 | **Clientes** 👩 | Cadastro, busca, edição e exclusão de clientes (nome, telefone, observações). |
 | **Pedidos** 🛍️ | Registro de pedido com produto, data, valor e duração do produto em dias (15 a 90). |
-| **Perfil** 🌿 | Nome e telefone da consultora, e s³ada da conta. |
+| **Perfil** 🌿 | Nome e telefone da consultora, além da saída da conta. |
 
-**IA:** o botço "Gerar mensagem com IA" escreve uma mensagem curta e carinhosa em portugu΃s do Brasil, com o nome da cliente, o produto que está acabando e a oferta de reposião. O texto aparece em um campo editável — a consultora ajusta e então abre o WhatsApp.
+**IA:** o botão "Gerar mensagem com IA" escreve uma mensagem curta e carinhosa em português do Brasil, com o nome da cliente, o produto que está acabando e a oferta de reposição. O texto aparece em um campo editável — a consultora ajusta e então abre o WhatsApp.
 
-**Login por consultora:** entrada com e-mail e senha ou com Google. Cada consultora vê **somente** as próprias clientes e pedidos — o isolamento é feito por regras no servidor (RLS), não apenas na tela.
+**Login por consultora:** entrada com e-mail e senha ou com o Google. Cada consultora vê **somente** suas clientes e seus pedidos — o isolamento é feito por regras no servidor (RLS), não apenas na tela.
 
 **Funciona em:** celular Android (Chrome → "Adicionar à tela inicial"), iPhone (Safari → "Adicionar à Tela de Início"), tablet e computador. O layout se adapta a todos os tamanhos.
 

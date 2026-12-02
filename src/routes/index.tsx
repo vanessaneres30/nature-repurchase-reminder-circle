@@ -24,7 +24,7 @@ function Home() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-hero px-6 text-center text-primary-foreground">
       <h1 className="font-display text-5xl">Naturê</h1>
-      <p className="mt-3 max-w-xs ">Suas clientes, seus pedidos e quem ligar hoje — tudo no seu painel de consultora. <span aria-hidden="true">🌿</span></p>
+      <p className="mt-3 max-w-xs ">Suas clientes, seus pedidos e para quem ligar hoje — tudo no seu painel de consultora. <span aria-hidden="true">🌿</span></p>
       <Link to="/auth" className="btn-outline mt-8 w-full max-w-xs">Entrar ou criar conta</Link>
       <footer className="mt-auto pt-10 text-xs">© 2026 Vanessa Neres de Souza · Naturê</footer>
     </main>

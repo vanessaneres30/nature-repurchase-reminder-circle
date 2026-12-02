@@ -28,6 +28,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 
 type Tab = "hoje" | "clientes" | "pedidos" | "guia" | "perfil";
 const fail = (e: unknown) => toast.error(e instanceof Error ? e.message : "Algo deu errado");
+const orderLabel = (count: number) => `${count} ${count === 1 ? "pedido" : "pedidos"}`;
 
 function App() {
   const { clients, orders, profile, ready, error } = useData();
@@ -107,7 +108,7 @@ function ContactCard({ o, c, d, consultora }: { o: Order; c: Client; d: number; 
     } catch (e) { setErr(e instanceof Error ? e.message : "Não foi possível gerar a mensagem"); }
     finally { setLoading(false); }
   };
-  const label = d < 0 ? `${-d} dia(s) atrasada` : d === 0 ? "Hoje" : `em ${d} dia(s)`;
+  const label = d < 0 ? `${-d} ${-d === 1 ? "dia" : "dias"} de atraso` : d === 0 ? "Hoje" : `em ${d} ${d === 1 ? "dia" : "dias"}`;
   return (
     <li className="rounded-2xl border bg-card p-4 shadow-soft">
       <div className="flex items-start justify-between gap-2">
@@ -117,7 +118,7 @@ function ContactCard({ o, c, d, consultora }: { o: Order; c: Client; d: number; 
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${d < 0 ? "bg-destructive text-destructive-foreground" : d === 0 ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{label}</span>
       </div>
-      {open && <button type="button" onClick={ai} disabled={loading} aria-busy={loading} className="btn-outline mt-3 w-full">{loading ? "✨ Escrevendo..." : "✨ Gerar mensagem com IA"}</button>}
+      {open && <button type="button" onClick={ai} disabled={loading} aria-busy={loading} className="btn-outline mt-3 w-full">{loading ? "✨ Escrevendo…" : "✨ Gerar mensagem com IA"}</button>}
       {err && <p role="alert" className="mt-2 text-sm text-destructive">{err}</p>}
       {open && <textarea aria-label={`Mensagem para ${c.name}`} value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} className="mt-3 w-full rounded-xl border bg-background p-3 text-sm" />}
       <div className="mt-3 grid grid-cols-3 gap-2">
@@ -146,10 +147,10 @@ function Clients({ clients, orders }: { clients: Client[]; orders: Order[] }) {
         </form>
       )}
       <input className="field" type="search" aria-label="Buscar cliente" placeholder="Buscar cliente" value={q} onChange={(e) => setQ(e.target.value)} />
-      <p className="text-sm text-muted-foreground" aria-live="polite">{list.length} de {clients.length} clientes</p>
+      <p className="text-sm text-muted-foreground" aria-live="polite">{list.length} de {clients.length} {clients.length === 1 ? "cliente" : "clientes"}</p>
       <ul className="grid gap-2 md:grid-cols-2">{list.map((c) => (
         <li key={c.id} className="flex items-center justify-between rounded-2xl border bg-card p-4">
-          <div className="min-w-0"><p className="font-bold">{c.name}</p><p className="text-sm text-muted-foreground">{c.phone} · {orders.filter((o) => o.clientId === c.id).length} pedidos</p></div>
+          <div className="min-w-0"><p className="font-bold">{c.name}</p><p className="text-sm text-muted-foreground">{c.phone} · {orderLabel(orders.filter((o) => o.clientId === c.id).length)}</p></div>
           <button onClick={() => confirm(`Excluir ${c.name}?`) && actions.removeClient(c.id).catch(fail)} type="button" aria-label={`Excluir ${c.name}`} className="min-h-11 shrink-0 px-2 text-sm font-semibold text-destructive">Excluir</button>
         </li>))}</ul>
     </div>

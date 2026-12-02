@@ -111,7 +111,7 @@ export function whatsappMessage(client: Client, order: Order, consultora = "") {
   const first = client.name.split(" ")[0];
   const dias = diffDays(today(), order.date);
   const quem = consultora ? `a ${consultora.split(" ")[0]}, sua consultora Naturê` : "a sua consultora Naturê";
-  return `Oi, ${first}! Tudo bem? 🌿 Aqui é ${quem}. Já faz ${dias} dias que você levou o ${order.product} e ele deve estar acabando. Quer que eu separe um novo para você? ${client.notes ? `Lembrei que você ${client.notes.toLowerCase()}, e tenho novidades que combinam com você! ` : ""}Um beijo! 💚`;
+  return `Oi, ${first}! Tudo bem? 🌿 Aqui é ${quem}. Já faz ${dias} ${dias === 1 ? "dia" : "dias"} que você levou o ${order.product} e ele deve estar acabando. Quer que eu separe um novo para você? ${client.notes ? `Lembrei que você ${client.notes.toLowerCase()}, e tenho novidades que combinam com você! ` : ""}Um beijo! 💚`;
 }
 export const waLink = (phone: string, msg: string) =>
   `https://wa.me/55${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;

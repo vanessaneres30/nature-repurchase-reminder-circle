@@ -1,3 +1,7 @@
+# Revisão ortográfica e de concordância
+
+- [x] Revisar README, guia da consultora, licença e textos visíveis do app, sem alterar funcionalidades; testes e conferência visual aprovados.
+
 # Catálogo e relatório de pedidos
 
 - [x] Disponibilizar 100 produtos com valores automáticos sugeridos, definidos a pedido de Vanessa; não são preços oficiais de fornecedores.

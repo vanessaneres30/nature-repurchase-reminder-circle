@@ -43,7 +43,7 @@ function Admin() {
                   <li key={c.id} className="rounded-2xl border bg-card p-4">
                     <p className="font-bold">{c.name || "(sem nome)"}</p>
                     <p className="break-all text-sm text-muted-foreground">{c.email}{c.phone ? ` · ${c.phone}` : ""}</p>
-                    <p className="text-sm">{c.clients} clientes</p>
+                    <p className="text-sm">{c.clients} {c.clients === 1 ? "cliente" : "clientes"}</p>
                   </li>))}</ul>
               )}
             </section>

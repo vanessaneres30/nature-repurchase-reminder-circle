@@ -13,7 +13,7 @@ const groups: { category: string; names: string[] }[] = [
   { category: "Cremes de pentear", names: ["Creme de Pentear para Cachos 250 g", "Creme de Pentear para Ondas 250 g", "Creme de Pentear Antifrizz 250 g", "Creme de Pentear Nutritivo 250 g", "Creme de Pentear Reparador 250 g"] },
   { category: "Sombras", names: ["Sombra Marrom Matte", "Sombra Dourada", "Sombra Rosé", "Sombra Bronze", "Sombra Pérola"] },
   { category: "Pós faciais", names: ["Pó Facial Translúcido", "Pó Facial Claro", "Pó Facial Médio", "Pó Facial Escuro", "Pó Facial Banana"] },
-  { category: "Blushs", names: ["Blush Rosa", "Blush Pêssego", "Blush Coral", "Blush Malva", "Blush Terracota"] },
+  { category: "Blushes", names: ["Blush Rosa", "Blush Pêssego", "Blush Coral", "Blush Malva", "Blush Terracota"] },
   { category: "Bases", names: ["Base Líquida Tom 01 30 ml", "Base Líquida Tom 02 30 ml", "Base Líquida Tom 03 30 ml", "Base Líquida Tom 04 30 ml", "Base Líquida Tom 05 30 ml"] },
   { category: "Máscaras de cílios", names: ["Máscara de Cílios Volume", "Máscara de Cílios Alongadora", "Máscara de Cílios à Prova d’Água", "Máscara de Cílios Curvadora", "Máscara de Cílios Marrom"] },
   { category: "Lápis de olho", names: ["Lápis de Olho Preto", "Lápis de Olho Marrom", "Lápis de Olho Nude", "Lápis de Olho Azul", "Lápis de Olho Verde"] },
@@ -36,7 +36,7 @@ const suggestedPrices: readonly (readonly number[])[] = [
   [29.9, 29.9, 32.9, 34.9, 34.9], // Cremes de pentear
   [19.9, 22.9, 22.9, 22.9, 19.9], // Sombras
   [34.9, 32.9, 32.9, 32.9, 34.9], // Pós faciais
-  [29.9, 29.9, 29.9, 32.9, 32.9], // Blushs
+  [29.9, 29.9, 29.9, 32.9, 32.9], // Blushes
   [49.9, 49.9, 49.9, 49.9, 49.9], // Bases
   [34.9, 34.9, 39.9, 36.9, 34.9], // Máscaras de cílios
   [14.9, 14.9, 16.9, 16.9, 16.9], // Lápis de olho

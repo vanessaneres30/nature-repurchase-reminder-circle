@@ -39,7 +39,7 @@ function AuthPage() {
       if (mode === "up") {
         const { data, error } = await supabase.auth.signUp({ email, password: pass, options: { emailRedirectTo: window.location.origin, data: { name } } });
         if (error) throw error;
-        if (!data.session) setMsg("Conta criada! Confira seu e-mail para confirmar e depois entre.");
+        if (!data.session) setMsg("Conta criada! Confira seu e-mail para confirmar a conta e, depois, entre.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
         if (error) throw new Error(error.message.includes("Invalid") ? "E-mail ou senha incorretos" : error.message);
@@ -50,7 +50,7 @@ function AuthPage() {
   const google = async () => {
     setErr("");
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (r.error) setErr("Não foi possível entrar com Google");
+    if (r.error) setErr("Não foi possível entrar com o Google");
   };
 
   return (
@@ -58,7 +58,7 @@ function AuthPage() {
       <h1 className="text-center font-display text-4xl text-primary">Naturê</h1>
       <p className="mb-6 text-center text-sm text-muted-foreground">{mode === "in" ? "Entre no seu painel de consultora" : "Crie sua conta de consultora"}</p>
       <button type="button" onClick={google} className="flex w-full items-center justify-center gap-[10px] rounded-xl border border-[#747775] bg-[#FFFFFF] px-3 py-3 text-sm font-medium text-[#1F1F1F]">
-        <G />{mode === "in" ? "Entrar com Google" : "Continuar com Google"}
+        <G />{mode === "in" ? "Entrar com o Google" : "Continuar com o Google"}
       </button>
       <p className="my-4 text-center text-xs text-muted-foreground">ou com e-mail</p>
       <form onSubmit={submit} className="space-y-2">

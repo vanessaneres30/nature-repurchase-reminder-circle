@@ -89,14 +89,14 @@ export function OrderEntry({ clients, orders, catalog = productCatalog }: { clie
         <h2 className="font-display text-2xl">Pedidos e relatório</h2>
         {!client ? <p className="text-sm text-muted-foreground">Nenhuma cliente selecionada.</p> : <>
           <h3 className="break-words text-lg font-bold">{client.name}</h3>
-          <p className="text-sm">{registered.length} itens registrados · <b>{money(ordersTotal(registered))}</b></p>
+          <p className="text-sm">{registered.length} {registered.length === 1 ? "item registrado" : "itens registrados"} · <b>{money(ordersTotal(registered))}</b></p>
           <Button type="button" variant="outline" className="min-h-11 w-full" disabled={!registered.length || saving} aria-expanded={reportOpen} onClick={() => setReportOpen(!reportOpen)}><FileText />{reportOpen ? "Fechar relatório" : "Ver relatório"}</Button>
           {reportOpen && <textarea readOnly aria-label="Relatório de pedidos registrados" value={report} rows={10} className="field text-sm" />}
           <Button asChild variant="default" className="min-h-11 w-full whitespace-normal" disabled={!validPhone || !registered.length || saving || items.length > 0}>
             <a href={validPhone && registered.length && !saving && !items.length ? waLink(client.phone, report) : undefined} aria-disabled={!validPhone || !registered.length || saving || items.length > 0} target="_blank" rel="noreferrer" onClick={(event) => { if (!validPhone || !registered.length || saving || items.length) event.preventDefault(); }}><Send />Enviar relatório pelo WhatsApp</a>
           </Button>
           {!validPhone && <p className="text-sm text-muted-foreground">Cliente sem WhatsApp válido cadastrado.</p>}
-          {items.length > 0 && <p className="text-sm text-muted-foreground">Há produtos ainda não registrados no relatório.</p>}
+          {items.length > 0 && <p className="text-sm text-muted-foreground">Há produtos selecionados que ainda não foram registrados. Registre-os antes de enviar o relatório.</p>}
           <ul aria-label="Pedidos registrados" className="grid gap-3">{[...registered].reverse().map((order) => <li key={order.id} className="rounded-lg border bg-card p-4">
             <div className="flex items-start justify-between gap-3"><p className="min-w-0 break-words font-semibold">{order.product}</p><p className="shrink-0 font-semibold">{money(order.value)}</p></div>
             <p className="mt-1 text-sm text-muted-foreground">{shortDate(order.date)} · repor {shortDate(reminderDate(order))}{order.contacted ? " · contatada" : ""}</p>

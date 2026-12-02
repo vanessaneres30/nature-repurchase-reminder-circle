@@ -10,8 +10,8 @@ Repositório: https://github.com/vanessaneres30/nature-repurchase-reminder-circl
 ## 1. Entrar na sua conta
 
 1. Abra o app em **https://nature-gilt.vercel.app/** e toque em **Entrar**.
-2. Entre com seu **e-mail e senha** ou com sua **conta Google**. Na primeira vez, escolha **Criar conta**.
-3. Cada consultora vê **somente as próprias clientes e pedidos**. Ninguém mais tem acesso aos seus dados.
+2. Entre com seu **e-mail e sua senha** ou com sua **conta Google**. Na primeira vez, escolha **Criar conta**.
+3. Cada consultora vê **somente suas clientes e seus pedidos**. Ninguém mais tem acesso aos seus dados.
 
 Dica: na aba **Perfil**, preencha seu nome e seu WhatsApp. Seu primeiro nome aparece nas mensagens enviadas às clientes.
 
@@ -39,8 +39,8 @@ Para apagar uma cliente, toque em **Excluir** e confirme. Atenção: os pedidos 
 
 1. Toque na aba **Pedidos**.
 2. Em **Novo Pedido**, escolha a **Cliente** na lista (cadastre a cliente antes, se ainda não existir).
-3. Em **Produtos**, escolha no catálogo com **100 produtos**, separados por categoria: perfumes, batons, esmaltes, hidratantes, balms, protetores solares, shampoos, condicionadores, cremes de pentear, sombras, pós faciais, blushs, bases, máscaras de cílios, lápis de olho, óleos corporais, máscaras capilares, cuidados faciais, maquiagem e cuidados corporais.
-4. O **Valor** aparece **sozinho** assim que o produto é escolhido — você não digita preço. São preços sugeridos, em reais, e não correspondem a uma tabela oficial de fornecedores.
+3. Em **Produtos**, escolha no catálogo com **100 produtos**, separados por categoria: perfumes, batons, esmaltes, hidratantes, balms, protetores solares, shampoos, condicionadores, cremes de pentear, sombras, pós faciais, blushes, bases, máscaras de cílios, lápis de olho, óleos corporais, máscaras capilares, cuidados faciais, maquiagem e cuidados corporais.
+4. O **Valor** aparece **sozinho** assim que o produto é escolhido — você não digita o preço. São preços sugeridos, em reais, e não correspondem a uma tabela oficial de fornecedores.
 5. Confira a **Data** (já vem com a de hoje; mude se o pedido foi em outro dia) e toque em **Dura quantos dias?** — **15, 30, 45, 60 ou 90**.
 6. Confira a frase **"Lembrete em …"**: é o dia em que a cliente deve precisar repor.
 7. Toque em **Adicionar produto**. O item entra na lista de **produtos selecionados**, com data, lembrete e valor.
@@ -74,7 +74,7 @@ No lado direito da aba **Pedidos** fica a área **Pedidos e relatório**, da cli
 
 O relatório sai do **seu** número: revise o texto antes de tocar em enviar.
 
-O botão só funciona quando a cliente tem **WhatsApp com DDD** cadastrado (ex.: `11987654321`, sem +55) e já tem pelo menos um pedido registrado. Produtos ainda não registrados não entram no relatório — registre-os primeiro.
+O botão só funciona quando a cliente tem **WhatsApp com DDD** cadastrado (ex.: `11987654321`, sem o +55) e já tem pelo menos um pedido registrado. Produtos ainda não registrados não entram no relatório — registre-os primeiro.
 
 A lista abaixo mostra todos os pedidos da cliente, do mais recente para o mais antigo, com o dia de repor. Toque em **Excluir** para remover um pedido lançado por engano.
 
@@ -84,8 +84,8 @@ A lista abaixo mostra todos os pedidos da cliente, do mais recente para o mais a
 
 É a primeira tela do app e responde à pergunta: **para quem eu ligo hoje?**
 
-- **Ligar hoje** — o número grande mostra quantas clientes precisam repor hoje ou já passaram do dia. Ao lado, quantas vão precisar nos próximos 7 dias.
-- **🔥 Hoje e atrasadas** — clientes para contatar agora. A etiqueta mostra "Hoje" ou quantos dias está atrasada.
+- **Ligar hoje** — o número grande mostra quantas clientes precisam repor hoje ou estão com a reposição atrasada. Ao lado, aparece o número de clientes que precisarão repor nos próximos 7 dias.
+- **🔥 Hoje e atrasadas** — clientes para contatar agora. A etiqueta mostra "Hoje" ou há quantos dias a cliente está com a reposição atrasada.
 - **📅 Próximos 7 dias** — clientes que vão precisar repor em breve, para você se planejar.
 
 Em cada cartão de cliente:
@@ -109,15 +109,15 @@ Em cada cartão de cliente:
 
 ## 6. Dúvidas comuns
 
-**A cliente não aparece em Hoje.** Ela só aparece até 7 dias antes do dia de repor. Confira a data e a duração do pedido na aba Pedidos. Se você já tocou em **Feito**, ela também não aparece mais.
+**A cliente não aparece em Hoje.** Ela só aparece a partir de 7 dias antes do dia de repor. Confira a data e a duração do pedido na aba Pedidos. Se você já tocou em **Feito**, ela também não aparece mais.
 
 **O WhatsApp não abre com o número certo.** Verifique se o telefone foi cadastrado com DDD e sem o +55.
 
 **O Valor Total não bate.** Ele soma os pedidos já registrados com os produtos ainda na seleção. Confira a lista de produtos selecionados e os pedidos registrados da cliente.
 
-**O botão de enviar relatório está apagado.** Falta telefone válido na cliente, ela ainda não tem pedido registrado ou há produtos esperando para ser registrados.
+**O botão de enviar relatório está apagado.** O telefone da cliente é inválido, ela ainda não tem pedido registrado ou há produtos esperando para ser registrados.
 
-**Posso usar outro preço?** Os valores do catálogo são sugestões. O preço fica guardado no pedido: se você combinar outro valor com a cliente, ajuste o pedido depois de registrar.
+**Posso usar outro preço?** Os valores do catálogo são sugestões. O preço fica guardado no pedido: se você combinar outro valor com a cliente, ajuste o pedido depois de registrá-lo.
 
 **Usei o app antes sem conta.** As clientes salvas no aparelho são trazidas automaticamente para a sua conta no primeiro acesso.
 
