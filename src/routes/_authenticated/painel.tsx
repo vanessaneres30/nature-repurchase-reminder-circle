@@ -12,7 +12,12 @@ import { toast } from "sonner";
 import { Guide } from "@/components/Guide";
 import { OrderEntry } from "@/components/OrderEntry";
 
+const TABS = ["hoje", "clientes", "pedidos", "guia", "perfil"] as const;
 export const Route = createFileRoute("/_authenticated/painel")({
+  validateSearch: (search: Record<string, unknown>): { aba?: Tab } => {
+    const a = search["aba"];
+    return TABS.includes(a as Tab) ? { aba: a as Tab } : {};
+  },
   head: () => ({
     meta: [
       { title: "Naturê — Meu painel" },
@@ -32,7 +37,8 @@ const orderLabel = (count: number) => `${count} ${count === 1 ? "pedido" : "pedi
 
 function App() {
   const { clients, orders, profile, ready, error } = useData();
-  const [tab, setTab] = useState<Tab>("hoje");
+  const { aba } = Route.useSearch();
+  const [tab, setTab] = useState<Tab>(aba ?? "hoje");
   if (!ready) return <div className="min-h-dvh bg-background" role="status" aria-live="polite"><span className="sr-only">Carregando…</span></div>;
   const byId = Object.fromEntries(clients.map((c) => [c.id, c]));
   return (
