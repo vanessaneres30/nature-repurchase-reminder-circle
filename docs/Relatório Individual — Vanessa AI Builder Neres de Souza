@@ -1,0 +1,8 @@
+Relatório Individual — Vanessa Neres de Souza
+Atuei como AI Builder no projeto Naturê. Orientei a IA na preparação do aplicativo para publicação na Vercel e elaborei o README em português, com instruções de instalação e links do projeto.
+Utilizei o prompt “Preparar o aplicativo para rodar na Vercel” para configurar a hospedagem da interface e preservar o backend existente.
+Identifiquei que a IA confundiu o envio do código ao GitHub com a publicação do aplicativo. Corrigi o fluxo usando o GitHub para versionar o código e a Vercel para hospedar a interface.
+O módulo sobre GitHub e publicação externa foi o que mais contribuiu para minha atuação. Aprendi a enviar alterações ao repositório e a verificar se elas estavam disponíveis no aplicativo publicado.
+
+
+No Projeto Final, eu definiria a estratégia de hospedagem desde o início e conferiria, a cada entrega, se as alterações chegaram ao repositório e foram incorporadas ao aplicativo publicado.
